@@ -107,9 +107,10 @@ if ($path === '/sitemap.xml') {
     header('Content-Type: application/xml; charset=utf-8');
     require_once __DIR__ . '/lib/db.php';
     require_once __DIR__ . '/lib/equipment.php';
-    // lastmod отдаём только там, где он отражает реальную дату правки (статьи);
-    // для статических страниц дату сборки намеренно НЕ выдаём — массовый
-    // одинаковый lastmod поисковику ничего не сообщает.
+    // lastmod отдаём только там, где он отражает реальную дату правки
+    // (статьи и лендинги из lib/landings.php); для прочих статических
+    // страниц дату сборки намеренно НЕ выдаём — массовый одинаковый
+    // lastmod поисковику ничего не сообщает.
     $urls = [
         [
             'loc' => '/',
@@ -126,7 +127,12 @@ if ($path === '/sitemap.xml') {
     foreach (landings_slugs() as $landingSlug) {
         $landing = landing_get($landingSlug);
         if ($landing !== null) {
-            $urls[] = ['loc' => $landing['path'], 'priority' => '0.9', 'freq' => 'monthly'];
+            $urls[] = [
+                'loc' => $landing['path'],
+                'priority' => '0.9',
+                'freq' => 'monthly',
+                'lastmod' => $landing['dateModified'] ?? $landing['date'] ?? null,
+            ];
         }
     }
     $eqAll = equipment_static();

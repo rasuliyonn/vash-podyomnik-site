@@ -46,11 +46,18 @@
 SetEnv CONTACT_PHONE "+7 (952) 603-57-85"
 SetEnv MAX_PROFILE_URL "https://max.ru/u/код-профиля"
 SetEnv CONTACT_HOURS "Пн–Пт 08:00–18:00"
+SetEnv CONTENT_AUTHOR_NAME "ФИО инженера или оставьте отдел"
 SetEnv YANDEX_METRIKA_ID "12345678"
 SetEnv COMPANY_LEGAL_NAME "Индивидуальный предприниматель Фамилия Имя Отчество"
 SetEnv COMPANY_INN "12 цифр из ЕГРИП"
 SetEnv COMPANY_OGRNIP "15 цифр из ЕГРИП"
 SetEnv COMPANY_ADDRESS "полный адрес из ЕГРИП"
+SetEnv COMPANY_POSTAL_CODE "344000"
+SetEnv COMPANY_GEO_LAT "47.2357"
+SetEnv COMPANY_GEO_LON "39.7015"
+SetEnv PROFILE_2GIS_URL "https://2gis.ru/..."
+SetEnv PROFILE_YANDEX_MAPS_URL "https://yandex.ru/maps/..."
+SetEnv PROFILE_GOOGLE_BUSINESS_URL "https://g.page/..."
 SetEnv PRIVACY_EMAIL "privacy@ваш-домен.ru"
 SetEnv PRIVACY_OFFICER "Фамилия И.О. ответственного"
 SetEnv RKN_REGISTRY_NUMBER "номер записи в реестре операторов ПД"
@@ -58,6 +65,10 @@ SetEnv HOSTING_PROVIDER "наименование хостинг-провайд�
 SetEnv YANDEX_VERIFICATION "код-из-вебмастера"
 SetEnv GOOGLE_VERIFICATION "код-из-search-console"
 ```
+
+`CONTACT_HOURS` автоматически превращается в `openingHours` в схеме
+(`Mo-Fr 08:00-18:00`); `PROFILE_*` и `MAX_PROFILE_URL` — в `sameAs` и ссылки
+в футере; `CONTENT_AUTHOR_NAME` — в автора статей и лендингов.
 
 По умолчанию в `config.php` задан реальный телефон компании: он выводится в футере,
 на «Контактах», «О компании» и в schema.org. Пустой `CONTACT_PHONE` отключает блок;

@@ -18,9 +18,16 @@ if ($page === null) {
 
 $crumbs = array_merge([['name' => 'Главная', 'path' => '/']], $page['crumbs']);
 $area = $page['service']['area'] ?? null;
+$dates = [];
+if (!empty($page['date'])) {
+    $dates['date'] = (string) $page['date'];
+}
+if (!empty($page['dateModified'])) {
+    $dates['dateModified'] = (string) $page['dateModified'];
+}
 $jsonld = [
     breadcrumb_jsonld($crumbs),
-    service_jsonld($page['service']['name'], $page['service']['description'], $page['path'], $area),
+    service_jsonld($page['service']['name'], $page['service']['description'], $page['path'], $area, $dates),
 ];
 if (!empty($page['faq'])) {
     $jsonld[] = faq_jsonld($page['faq']);
@@ -80,6 +87,10 @@ function landing_render_blocks(array $blocks): void
   </nav>
 
   <h1><?= e($page['h1']) ?></h1>
+  <p class="blog-meta" style="margin-top: 12px">
+    <span>Автор: <?= e($page['author'] ?? CONTENT_AUTHOR_NAME) ?></span>
+    <?php if (!empty($page['date'])): ?><span>Обновлено: <?= e(format_date_ru((string) ($page['dateModified'] ?? $page['date']))) ?></span><?php endif; ?>
+  </p>
   <p class="blog-lead"><?= e($page['lead']) ?></p>
 
   <div class="section-more-links">

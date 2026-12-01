@@ -37,6 +37,65 @@ function meta_truncate(string $s, int $max = 160): string
     return rtrim($cut, " \t\n\r\0\x0B,;.—–-«»()\"'") . '…';
 }
 
+/**
+ * Часы работы CONTACT_HOURS → формат schema.org openingHours (Mo-Fr 08:00-18:00).
+ * Поддерживает русские записи («Пн–Пт 08:00–18:00, Сб 09:00–15:00»,
+ * «Ежедневно 09:00–20:00») и уже готовые английские. Пусто/не распозналось — [].
+ */
+function opening_hours_schema(string $raw): array
+{
+    $raw = trim($raw);
+    if ($raw === '') {
+        return [];
+    }
+    $dayMap = [
+        'Пн' => 'Mo', 'Вт' => 'Tu', 'Ср' => 'We', 'Чт' => 'Th', 'Пт' => 'Fr', 'Сб' => 'Sa', 'Вс' => 'Su',
+        'Mo' => 'Mo', 'Tu' => 'Tu', 'We' => 'We', 'Th' => 'Th', 'Fr' => 'Fr', 'Sa' => 'Sa', 'Su' => 'Su',
+        'Понедельник' => 'Mo', 'Вторник' => 'Tu', 'Среда' => 'We', 'Четверг' => 'Th',
+        'Пятница' => 'Fr', 'Суббота' => 'Sa', 'Воскресенье' => 'Su',
+    ];
+    $normalize = static function (string $s) use ($dayMap): string {
+        $s = trim(str_replace(['–', '—'], '-', $s));
+        foreach ($dayMap as $ru => $en) {
+            $s = (string) preg_replace('/\b' . preg_quote($ru, '/') . '\b/u', $en, $s);
+        }
+        $s = (string) preg_replace('/Ежедневно/iu', 'Mo-Su', $s);
+        $s = (string) preg_replace('/\s+/', ' ', $s);
+        return $s;
+    };
+    $out = [];
+    foreach (explode(',', $raw) as $part) {
+        $part = $normalize($part);
+        if ($part !== '' && preg_match('/^(Mo|Tu|We|Th|Fr|Sa|Su)(?:\s*-\s*(Mo|Tu|We|Th|Fr|Sa|Su))?\s+(\d{1,2}:\d{2})\s*-\s*(\d{1,2}:\d{2})$/', $part, $m)) {
+            $out[] = $m[1] . (!empty($m[2]) ? '-' . $m[2] : '') . ' ' . $m[3] . '-' . $m[4];
+        }
+    }
+    return $out;
+}
+
+/** Дата ISO (2026-11-26) → русское отображение («26 ноября 2026»). */
+function format_date_ru(string $iso): string
+{
+    $months = ['', 'января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+    if (!preg_match('/^(\d{4})-(\d{2})-(\d{2})/', trim($iso), $m)) {
+        return $iso;
+    }
+    $month = (int) $m[2];
+    return ltrim($m[3], '0') . ' ' . ($months[$month] ?? '') . ' ' . $m[1];
+}
+
+/** Автор материалов как Person (E-E-A-T): имя + роль + связь с организацией. */
+function author_person(): array
+{
+    return [
+        '@type' => 'Person',
+        '@id' => SITE_URL . '/#author',
+        'name' => CONTENT_AUTHOR_NAME,
+        'jobTitle' => CONTENT_AUTHOR_ROLE,
+        'worksFor' => ['@id' => SITE_URL . '/#organization'],
+    ];
+}
+
 /** Organization + LocalBusiness (единый граф сущности бренда). */
 function organization_jsonld(): array
 {
@@ -87,18 +146,44 @@ function organization_jsonld(): array
     if ($address !== '' && mb_stripos($address, COMPANY_CITY) === false) {
         $org['address']['streetAddress'] = $address;
     }
+    if (defined('COMPANY_POSTAL_CODE') && trim((string) COMPANY_POSTAL_CODE) !== '') {
+        $org['address']['postalCode'] = trim((string) COMPANY_POSTAL_CODE);
+    }
+    // Геокоординаты — только точные (из профиля на картах), центр города не подставляем.
+    if (defined('COMPANY_GEO_LAT') && defined('COMPANY_GEO_LON')) {
+        $lat = trim((string) COMPANY_GEO_LAT);
+        $lon = trim((string) COMPANY_GEO_LON);
+        if ($lat !== '' && $lon !== '' && is_numeric($lat) && is_numeric($lon)
+            && (float) $lat >= -90 && (float) $lat <= 90
+            && (float) $lon >= -180 && (float) $lon <= 180) {
+            $org['geo'] = ['@type' => 'GeoCoordinates', 'latitude' => (float) $lat, 'longitude' => (float) $lon];
+        }
+    }
     // ИНН публикуется только после проверки формата и контрольной суммы.
     if (company_inn_value() !== '') {
         $org['taxID'] = company_inn_value();
     }
     if (CONTACT_PHONE !== '') {
         $org['telephone'] = CONTACT_PHONE;
+        $org['contactPoint']['telephone'] = CONTACT_PHONE;
     }
-    if (MAX_PROFILE_URL !== '') {
-        $org['sameAs'] = [MAX_PROFILE_URL];
+    // sameAs: только реально созданные профили (URL с http(s)://). Общую
+    // MAX_WEB_URL сюда не добавляем — это не профиль компании.
+    $sameAs = [];
+    foreach (['MAX_PROFILE_URL', 'PROFILE_2GIS_URL', 'PROFILE_YANDEX_MAPS_URL', 'PROFILE_GOOGLE_BUSINESS_URL'] as $const) {
+        if (defined($const)) {
+            $url = trim((string) constant($const));
+            if ($url !== '' && (str_starts_with($url, 'http://') || str_starts_with($url, 'https://'))) {
+                $sameAs[] = $url;
+            }
+        }
     }
-    if (CONTACT_HOURS !== '') {
-        $org['openingHours'] = CONTACT_HOURS;
+    if ($sameAs !== []) {
+        $org['sameAs'] = array_values(array_unique($sameAs));
+    }
+    $openingHours = opening_hours_schema((string) CONTACT_HOURS);
+    if ($openingHours !== []) {
+        $org['openingHours'] = $openingHours;
     }
 
     return ['@context' => 'https://schema.org', '@graph' => [$org]];
@@ -152,9 +237,9 @@ function itemlist_jsonld(string $name, array $urls): array
     ];
 }
 
-function service_jsonld(string $name, string $description, string $path, ?array $areaServed = null): array
+function service_jsonld(string $name, string $description, string $path, ?array $areaServed = null, ?array $dates = null): array
 {
-    return [
+    $data = [
         '@context' => 'https://schema.org',
         '@type' => 'Service',
         'serviceType' => $name,
@@ -162,8 +247,16 @@ function service_jsonld(string $name, string $description, string $path, ?array 
         'description' => $description,
         'url' => abs_url($path),
         'provider' => ['@id' => SITE_URL . '/#organization'],
+        'author' => author_person(),
         'areaServed' => $areaServed ?? ['@type' => 'Country', 'name' => 'Россия'],
     ];
+    if (!empty($dates['date'])) {
+        $data['datePublished'] = $dates['date'];
+    }
+    if (!empty($dates['dateModified'])) {
+        $data['dateModified'] = $dates['dateModified'];
+    }
+    return $data;
 }
 
 /** Число слов в тексте (unicode-aware, для Article wordCount). */
@@ -191,7 +284,7 @@ function article_jsonld(array $article): array
             'width' => 1200,
             'height' => 630,
         ],
-        'author' => ['@id' => SITE_URL . '/#organization'],
+        'author' => author_person(),
         'publisher' => ['@id' => SITE_URL . '/#organization'],
         'articleSection' => $article['category'] ?? 'Гайды',
     ];

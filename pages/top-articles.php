@@ -42,7 +42,7 @@ page_start(
       <span class="top-article-cat"><?= e($a['category'] ?? 'Гайды') ?></span>
       <b class="top-article-title"><?= e($a['title']) ?></b>
       <p class="top-article-lead"><?= e($a['description']) ?></p>
-      <span class="top-article-meta"><?= e($a['date']) ?> · <?= (int) ($a['readMin'] ?? 8) ?> мин чтения</span>
+      <span class="top-article-meta"><?= e(format_date_ru((string) $a['date'])) ?> · <?= (int) ($a['readMin'] ?? 8) ?> мин чтения</span>
     </a>
     <?php endforeach; ?>
   </div>

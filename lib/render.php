@@ -48,6 +48,22 @@ function max_href(): string
     return MAX_PROFILE_URL !== '' ? MAX_PROFILE_URL : MAX_WEB_URL;
 }
 
+/** Профили компании на картах/справочниках (ссылки для футера и sameAs). */
+function profile_links(): array
+{
+    $out = [];
+    if (defined('PROFILE_2GIS_URL') && trim((string) PROFILE_2GIS_URL) !== '') {
+        $out[] = ['href' => trim((string) PROFILE_2GIS_URL), 'label' => '2ГИС'];
+    }
+    if (defined('PROFILE_YANDEX_MAPS_URL') && trim((string) PROFILE_YANDEX_MAPS_URL) !== '') {
+        $out[] = ['href' => trim((string) PROFILE_YANDEX_MAPS_URL), 'label' => 'Яндекс.Карты'];
+    }
+    if (defined('PROFILE_GOOGLE_BUSINESS_URL') && trim((string) PROFILE_GOOGLE_BUSINESS_URL) !== '') {
+        $out[] = ['href' => trim((string) PROFILE_GOOGLE_BUSINESS_URL), 'label' => 'Google Business'];
+    }
+    return $out;
+}
+
 /**
  * Знак компании, встроенный SVG (прозрачный фон, для тёмного интерфейса).
  */
@@ -164,6 +180,7 @@ function render_footer(): void
         <?php if (MAX_PROFILE_URL !== ''): ?><br><a href="<?= e(MAX_PROFILE_URL) ?>" rel="noopener noreferrer">Мессенджер MAX</a><?php endif; ?>
         <?php if (CONTACT_HOURS !== ''): ?><br><?= e(CONTACT_HOURS) ?><?php endif; ?>
         <br><a href="<?= e('mailto:' . CONTACT_EMAIL) ?>"><?= e(CONTACT_EMAIL) ?></a>
+        <?php foreach (profile_links() as $profile): ?><br><a href="<?= e($profile['href']) ?>" rel="noopener noreferrer">Мы в: <?= e($profile['label']) ?></a><?php endforeach; ?>
       </p>
     </div>
   </div>

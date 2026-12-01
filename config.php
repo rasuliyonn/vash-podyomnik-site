@@ -24,6 +24,12 @@ define('CONTACT_EMAIL', getenv('CONTACT_EMAIL') ?: 'info@vashpodemnik61.ru');
 define('CONTACT_PHONE', getenv('CONTACT_PHONE') ?: '+7 (952) 603-57-85'); // реальный номер компании;
                                                           // пусто — блок телефона не выводится
 define('CONTACT_HOURS', getenv('CONTACT_HOURS') ?: '');   // например: 'Пн–Пт 08:00–18:00'
+                                                          // Схема (openingHours) строится автоматически, см. lib/seo.php::opening_hours_schema()
+
+// Автор материалов (E-E-A-T). Не выдумывайте имя: оставьте коллективный отдел,
+// пока не сможете указать реального инженера. Задаётся через SetEnv CONTENT_AUTHOR_NAME.
+define('CONTENT_AUTHOR_NAME', getenv('CONTENT_AUTHOR_NAME') ?: 'Инженерный отдел «Ваш Подъёмник»');
+define('CONTENT_AUTHOR_ROLE', getenv('CONTENT_AUTHOR_ROLE') ?: 'Проектирование, производство и монтаж грузовых подъёмников');
 // Отдельный адрес для обращений по персональным данным (если не задан — CONTACT_EMAIL)
 define('PRIVACY_EMAIL', getenv('PRIVACY_EMAIL') ?: CONTACT_EMAIL);
 // ФИО лица, ответственного за организацию обработки ПД. Публикуется, только если задано.
@@ -48,6 +54,18 @@ define('COMPANY_OGRNIP', getenv('COMPANY_OGRNIP') ?: '');
 define('COMPANY_ADDRESS', getenv('COMPANY_ADDRESS') ?: 'г. Ростов-на-Дону');
 define('COMPANY_CITY', getenv('COMPANY_CITY') ?: 'Ростов-на-Дону');
 define('COMPANY_REGION', getenv('COMPANY_REGION') ?: 'Ростовская область');
+define('COMPANY_POSTAL_CODE', getenv('COMPANY_POSTAL_CODE') ?: ''); // почтовый индекс из ЕГРИП, напр. '344000'
+// Геокоординаты производства (для schema geo). Заполняются ТОЧНЫМИ координатами
+// по адресу из ЕГРИП (через Яндекс.Карты/2ГИС). Пусто — geo не публикуется:
+// координаты центра города zamiast адреса публиковать нельзя.
+define('COMPANY_GEO_LAT', getenv('COMPANY_GEO_LAT') ?: '');
+define('COMPANY_GEO_LON', getenv('COMPANY_GEO_LON') ?: '');
+
+// Профили компании на картах/справочниках (для sameAs и ссылок в футере).
+// Только РЕАЛЬНЫЕ URL созданных профилей — выдуманные ссылки хуже, чем их отсутствие.
+define('PROFILE_2GIS_URL', getenv('PROFILE_2GIS_URL') ?: '');
+define('PROFILE_YANDEX_MAPS_URL', getenv('PROFILE_YANDEX_MAPS_URL') ?: '');
+define('PROFILE_GOOGLE_BUSINESS_URL', getenv('PROFILE_GOOGLE_BUSINESS_URL') ?: '');
 
 // Хостинг-провайдер (обработчик ПД по поручению оператора). Серверы должны быть в РФ.
 define('HOSTING_PROVIDER', getenv('HOSTING_PROVIDER') ?: 'хостинг-провайдер, серверы которого расположены на территории Российской Федерации');

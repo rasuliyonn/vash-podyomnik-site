@@ -50,7 +50,9 @@ page_start(
 
   <p class="blog-meta" style="margin-top: 12px">
     <span><?= e($article['category']) ?></span>
-    <span><?= e($article['date']) ?></span>
+    <span>Автор: <?= e(CONTENT_AUTHOR_NAME) ?></span>
+    <span>Опубликовано: <?= e(format_date_ru((string) $article['date'])) ?></span>
+    <?php if (!empty($article['dateModified']) && (string) $article['dateModified'] !== (string) $article['date']): ?><span>Обновлено: <?= e(format_date_ru((string) $article['dateModified'])) ?></span><?php endif; ?>
     <span><?= (int) $article['readMin'] ?> мин чтения</span>
   </p>
 

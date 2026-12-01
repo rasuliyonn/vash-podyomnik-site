@@ -45,7 +45,7 @@ page_start(
         <span class="top-article-cat"><?= e($a['category'] ?? 'Гайды') ?></span>
         <b class="top-article-title"><?= e($a['title']) ?></b>
         <p class="top-article-lead"><?= e($a['description']) ?></p>
-        <span class="top-article-meta"><?= e($a['date']) ?> · <?= (int) ($a['readMin'] ?? 8) ?> мин чтения</span>
+        <span class="top-article-meta"><?= e(format_date_ru((string) $a['date'])) ?> · <?= (int) ($a['readMin'] ?? 8) ?> мин чтения</span>
       </a>
       <?php endforeach; ?>
     </div>
@@ -71,7 +71,7 @@ page_start(
       <h2><?= e($article['title']) ?></h2>
       <p><?= e($article['description']) ?></p>
       <span class="blog-card-foot blog-meta" style="margin: 0">
-        <span><?= e($article['date']) ?></span>
+        <span><?= e(format_date_ru((string) $article['date'])) ?></span>
         <span><?= (int) $article['readMin'] ?> мин</span>
       </span>
     </a>
