@@ -18,12 +18,12 @@ declare(strict_types=1);
 
 define('SITE_URL', rtrim(getenv('SITE_URL') ?: 'https://vashpodemnik61.ru', '/'));
 define('SITE_NAME', 'Ваш Подъёмник');
-define('SITE_BUILD_DATE', '2026-11-26');
+define('SITE_BUILD_DATE', '2026-12-07');
 
 define('CONTACT_EMAIL', getenv('CONTACT_EMAIL') ?: 'info@vashpodemnik61.ru');
 define('CONTACT_PHONE', getenv('CONTACT_PHONE') ?: '+7 (952) 603-57-85'); // реальный номер компании;
                                                           // пусто — блок телефона не выводится
-define('CONTACT_HOURS', getenv('CONTACT_HOURS') ?: '');   // например: 'Пн–Пт 08:00–18:00'
+define('CONTACT_HOURS', getenv('CONTACT_HOURS') ?: 'Пн–Пт 09:00–18:00, Сб 10:00–15:00');
                                                           // Схема (openingHours) строится автоматически, см. lib/seo.php::opening_hours_schema()
 
 // Автор материалов (E-E-A-T). Не выдумывайте имя: оставьте коллективный отдел,
@@ -46,12 +46,12 @@ define('MAX_WEB_URL', 'https://max.ru/');
 // Отображаемое название (бренд). Юридическое наименование — отдельно, только из ЕГРИП.
 define('COMPANY_NAME', getenv('COMPANY_NAME') ?: '«Ваш Подъёмник»');
 // Пример корректного значения: 'Индивидуальный предприниматель Иванов Иван Иванович'
-define('COMPANY_LEGAL_NAME', getenv('COMPANY_LEGAL_NAME') ?: '');
+define('COMPANY_LEGAL_NAME', getenv('COMPANY_LEGAL_NAME') ?: 'Индивидуальный предприниматель Терзиев Юрий Георгиевич');
 // Для ИП: ИНН — 12 цифр, ОГРНИП — 15 цифр. Значения проверяются по контрольным суммам.
 define('COMPANY_INN', getenv('COMPANY_INN') ?: '');
-define('COMPANY_OGRNIP', getenv('COMPANY_OGRNIP') ?: '');
+define('COMPANY_OGRNIP', getenv('COMPANY_OGRNIP') ?: '325619600043065');
 // Место нахождения (город/адрес из ЕГРИП). Полный адрес желательно указать полностью.
-define('COMPANY_ADDRESS', getenv('COMPANY_ADDRESS') ?: 'г. Ростов-на-Дону');
+define('COMPANY_ADDRESS', getenv('COMPANY_ADDRESS') ?: 'г. Ростов-на-Дону, ул. Королёва, д. 1А, корп. 8');
 define('COMPANY_CITY', getenv('COMPANY_CITY') ?: 'Ростов-на-Дону');
 define('COMPANY_REGION', getenv('COMPANY_REGION') ?: 'Ростовская область');
 define('COMPANY_POSTAL_CODE', getenv('COMPANY_POSTAL_CODE') ?: ''); // почтовый индекс из ЕГРИП, напр. '344000'

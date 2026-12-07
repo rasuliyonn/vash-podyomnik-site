@@ -55,7 +55,7 @@
     if (val('phone')) contact.push(val('phone'));
     if (val('email')) contact.push(val('email'));
     var contactPart = contact.length ? ' Контакт: ' + contact.join(', ') + '.' : '';
-    return 'Заявка на расчёт: ' + parts.filter(Boolean).join(', ') + '.' + contactPart + ' Нужна консультация инженера и предварительная стоимость.';
+    return 'Заявка на расчёт: ' + parts.filter(Boolean).join(', ') + '.' + contactPart + ' Просьба уточнить детали и возможность подготовки расчёта.';
   }
 
   function refreshPreview() {
@@ -123,7 +123,7 @@
       if (!data || !data.ok) {
         throw new Error((data && data.error) || 'Не удалось отправить заявку.');
       }
-      setStatus(data.message || 'Заявка отправлена. Инженер свяжется с вами.', 'success');
+      setStatus(data.message || 'Заявка отправлена. Детали задачи уточняются отдельно.', 'success');
       if (button) {
         button.innerHTML = successText + '<span aria-hidden="true"> ✓</span>';
       }

@@ -42,7 +42,7 @@ page_start(
 
   <section class="eq-hero">
     <div class="eq-hero-copy">
-      <span class="eyebrow"><span></span>Производство · монтаж · гарантия</span>
+      <span class="eyebrow"><span></span>Грузовое оборудование · параметры по модели</span>
       <h1><?= e($title) ?></h1>
       <p><?= e($data['description']) ?></p>
       <a class="primary-button" href="/raschet">Рассчитать стоимость<span aria-hidden="true">→</span></a>
@@ -90,7 +90,7 @@ page_start(
         <?php endforeach; ?>
       </tbody>
     </table>
-    <p class="eq-specs-note">Точные параметры определяются при проектировании под ваш объект.</p>
+    <p class="eq-specs-note">Параметры и возможность применения уточняются для конкретной модели и объекта.</p>
   </section>
 
   <section class="eq-section">
@@ -165,7 +165,7 @@ page_start(
   <section class="eq-cta">
     <div>
       <h2>Нужен расчёт для вашего объекта?</h2>
-      <p>Инженер бесплатно изучит задачу и подберёт оптимальные параметры.</p>
+      <p>Параметры оборудования и возможность установки уточняются для конкретной модели и объекта.</p>
     </div>
     <a class="primary-button" href="/raschet">Рассчитать стоимость<span aria-hidden="true">↗</span></a>
   </section>

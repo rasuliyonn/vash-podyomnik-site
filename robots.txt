@@ -79,3 +79,5 @@ Allow: /
 Disallow: /data
 
 Sitemap: https://vashpodemnik61.ru/sitemap.xml
+
+# RSS-фид блога — дополнительный канал новых материалов.

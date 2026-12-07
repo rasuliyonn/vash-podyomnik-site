@@ -52,7 +52,8 @@ page_start(
     <span><?= e($article['category']) ?></span>
     <span>Автор: <?= e(CONTENT_AUTHOR_NAME) ?></span>
     <span>Опубликовано: <?= e(format_date_ru((string) $article['date'])) ?></span>
-    <?php if (!empty($article['dateModified']) && (string) $article['dateModified'] !== (string) $article['date']): ?><span>Обновлено: <?= e(format_date_ru((string) $article['dateModified'])) ?></span><?php endif; ?>
+    <?php $modifiedDate = (string) ($article['updated'] ?? $article['dateModified'] ?? $article['date']); ?>
+    <?php if ($modifiedDate !== (string) $article['date']): ?><span>Обновлено: <?= e(format_date_ru($modifiedDate)) ?></span><?php endif; ?>
     <span><?= (int) $article['readMin'] ?> мин чтения</span>
   </p>
 
@@ -96,11 +97,9 @@ page_start(
   <div class="related-articles">
     <h2>По типу оборудования и услугам</h2>
     <ul>
+      <li><a href="/equipment/mastovye">Мачтовые подъёмники</a></li>
       <li><a href="/equipment/shaftnye">Шахтные подъёмники</a></li>
       <li><a href="/equipment/konsolnye">Консольные подъёмники</a></li>
-      <li><a href="/equipment/servisnye">Сервисные (малые грузовые) подъёмники</a></li>
-      <li><a href="/equipment/kottedzhnye">Коттеджные лифты</a></li>
-      <li><a href="/equipment/platformy">Грузовые платформы</a></li>
       <li><a href="/oborudovanie">Все типы оборудования</a></li>
       <li><a href="/gruzovye-podemniki-po-proektu">Подъёмник по индивидуальному проекту</a></li>
       <li><a href="/montazh-gruzovogo-podemnika">Монтаж грузового подъёмника под ключ</a></li>
@@ -110,8 +109,11 @@ page_start(
 
   <div class="article-faq" style="margin-bottom: 0">
     <h2>Нужно решение под ваш объект?</h2>
-    <p style="margin: 0 0 12px">Инженер бесплатно изучит задачу и подготовит расчёт.</p>
-    <a class="primary-button" href="/raschet">Получить расчёт<span aria-hidden="true"> →</span></a>
+    <p style="margin: 0 0 12px">Оставьте параметры задачи и контакты, чтобы согласовать возможность расчёта для вашего объекта.</p>
+    <p style="display: flex; gap: 12px; flex-wrap: wrap; margin: 16px 0 0">
+      <a class="primary-button" href="/raschet">Оставить заявку<span aria-hidden="true"> →</span></a>
+      <a class="primary-button dark" href="/raschet#calculation">Рассчитать стоимость<span aria-hidden="true"> →</span></a>
+    </p>
   </div>
 </main>
 <?php page_end(); ?>

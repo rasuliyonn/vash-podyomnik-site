@@ -21,8 +21,8 @@ $jsonld = [
 ];
 
 page_start(
-    'Грузовые подъёмники от производителя в Ростове-на-Дону',
-    '«Ваш Подъёмник» — производство, проектирование и монтаж грузовых подъёмников и лифтов под ваш объект в Ростове-на-Дону и по всей России. От 5 рабочих дней, цена фиксируется в договоре.',
+    'Грузовые подъёмники в Ростове-на-Дону',
+    'Мачтовые, шахтные и консольные подъёмники в Ростове-на-Дону. Отправка по России или поставка с монтажом под ключ по согласованию. Базовый ценовой ориентир — от 89 000 ₽; применимость цены и комплектация уточняются для конкретного заказа.',
     '/',
     ['jsonld' => $jsonld]
 );
@@ -32,8 +32,9 @@ page_start(
   <section class="hero" style="background-image: linear-gradient(90deg,rgba(5,7,7,.97) 0%,rgba(5,7,7,.9) 30%,rgba(5,7,7,.55) 55%,rgba(5,7,7,.12) 80%),linear-gradient(0deg,rgba(0,0,0,.42),rgba(0,0,0,.06)),url('/assets/hero-real.webp')">
     <div class="hero-copy">
       <div class="eyebrow"><?= e($c['hero']['eyebrow']) ?></div>
-      <h1><?= e($c['hero']['h1']) ?><br> подъёмники <em><?= e($c['hero']['h1em']) ?></em></h1>
+      <h1><?= e($c['hero']['h1']) ?> подъёмники<br><em><?= e($c['hero']['h1em']) ?></em></h1>
       <p class="hero-lead"><?= e($c['hero']['lead']) ?></p>
+      <small class="hero-price-note">*Базовый ценовой ориентир от 89 000 ₽; применимость и комплектность уточняются для конкретного заказа.</small>
       <div class="hero-actions">
         <a class="primary-button" href="/raschet"><?= e($c['hero']['ctaPrimary']) ?><span aria-hidden="true">→</span></a>
         <a class="text-link" href="/oborudovanie"><?= e($c['hero']['ctaSecondary']) ?><span aria-hidden="true">↓</span></a>
@@ -64,7 +65,7 @@ page_start(
     </div>
   </section>
 
-  <section class="trust-strip" aria-label="Ключевые гарантии">
+  <section class="trust-strip" aria-label="Условия оборудования и заказа">
     <?php foreach ($c['trust_strip'] as $i => $item): ?>
     <?php if ($i > 0): ?><span>◆</span><?php endif; ?>
     <p><?= e($item) ?></p>
@@ -76,7 +77,7 @@ page_start(
       <div>
         <p><?= e($c['equipment_section']['label']) ?></p>
       </div>
-      <h2><?= e($c['equipment_section']['heading']) ?><br><em><?= e($c['equipment_section']['headingEm']) ?></em></h2>
+      <h2><em><?= e($c['equipment_section']['heading']) ?></em><br><?= e($c['equipment_section']['headingEm']) ?></h2>
     </div>
 
     <div class="equipment-grid">
@@ -85,7 +86,9 @@ page_start(
         <div class="card-top">
           <span aria-hidden="true">↗</span>
         </div>
+        <?php if (is_file(__DIR__ . '/../assets/equipment-' . $item['slug'] . '.webp')): ?>
         <img src="/assets/equipment-<?= e($item['slug']) ?>.webp" alt="<?= e($item['title']) ?> — грузовой подъёмник производства «Ваш Подъёмник»" loading="lazy">
+        <?php endif; ?>
         <h3><?= e($item['title']) ?></h3>
         <p><?= e($item['text']) ?></p>
         <div class="tags">

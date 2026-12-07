@@ -133,7 +133,7 @@ function landing_render_blocks(array $blocks): void
 
   <div class="article-faq" style="margin-bottom: 0">
     <h2>Нужен расчёт для вашего объекта?</h2>
-    <p style="margin: 0 0 12px">Инженер бесплатно изучит задачу и подготовит расчёт.</p>
+    <p style="margin: 0 0 12px">Оставьте параметры задачи и контакты, чтобы согласовать возможность расчёта для вашего объекта.</p>
     <a class="primary-button" href="/raschet">Получить расчёт<span aria-hidden="true"> →</span></a>
   </div>
 </main>

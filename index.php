@@ -147,18 +147,27 @@ if ($path === '/sitemap.xml') {
             ],
         ];
     }
+    $articleList = blog_articles();
+    $latestArticleUpdate = '';
+    foreach ($articleList as $article) {
+        $articleUpdate = (string) ($article['updated'] ?? $article['date'] ?? '');
+        if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $articleUpdate) && $articleUpdate > $latestArticleUpdate) {
+            $latestArticleUpdate = $articleUpdate;
+        }
+    }
+
     $urls[] = ['loc' => '/nashi-raboty', 'priority' => '0.8', 'freq' => 'monthly', 'images' => true];
     $urls[] = ['loc' => '/voprosy', 'priority' => '0.8', 'freq' => 'monthly'];
-    $urls[] = ['loc' => '/blog', 'priority' => '0.7', 'freq' => 'weekly'];
-    $urls[] = ['loc' => '/top-articles', 'priority' => '0.7', 'freq' => 'weekly'];
+    $urls[] = ['loc' => '/blog', 'priority' => '0.7', 'freq' => 'weekly', 'lastmod' => $latestArticleUpdate ?: null];
+    $urls[] = ['loc' => '/top-articles', 'priority' => '0.7', 'freq' => 'weekly', 'lastmod' => $latestArticleUpdate ?: null];
     $urls[] = ['loc' => '/o-kompanii', 'priority' => '0.6', 'freq' => 'yearly'];
     $urls[] = ['loc' => '/kontakty', 'priority' => '0.6', 'freq' => 'yearly'];
-    foreach (blog_articles() as $article) {
+    foreach ($articleList as $article) {
         $urls[] = [
             'loc' => '/blog/' . $article['slug'],
             'priority' => '0.6',
             'freq' => 'monthly',
-            'lastmod' => $article['date'] ?? null,
+            'lastmod' => $article['updated'] ?? $article['date'] ?? null,
         ];
     }
     $urls[] = ['loc' => '/requisites', 'priority' => '0.3', 'freq' => 'yearly'];
@@ -201,7 +210,7 @@ if ($path === '/sitemap.xml') {
 
 function equipment_order_for_sitemap(): array
 {
-    return ['shaftnye', 'konsolnye', 'servisnye', 'kottedzhnye', 'platformy'];
+    return ['mastovye', 'shaftnye', 'konsolnye'];
 }
 
 if (isset($landingRoutes[$path])) {

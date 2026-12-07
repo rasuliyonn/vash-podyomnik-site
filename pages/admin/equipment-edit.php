@@ -238,7 +238,7 @@ admin_page_start('Оборудование: ' . $effective['title']);
   </label>
 
   <label class="admin-label"><span class="admin-label-text">Технические характеристики (формат: Параметр :: Значение, по строке)</span>
-    <textarea name="tech_specs" rows="8" placeholder="Грузоподъёмность :: 100 – 5 000 кг&#10;Высота подъёма :: до 50 м"><?= e(implode("\n", array_map(fn($s) => $s['name'] . ' :: ' . $s['value'], $techSpecs))) ?></textarea>
+    <textarea name="tech_specs" rows="8" placeholder="Грузоподъёмность :: по документации модели&#10;Высота подъёма :: по документации модели"><?= e(implode("\n", array_map(fn($s) => $s['name'] . ' :: ' . $s['value'], $techSpecs))) ?></textarea>
   </label>
 
   <div class="admin-form-actions">

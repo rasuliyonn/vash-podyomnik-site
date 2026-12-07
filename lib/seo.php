@@ -132,12 +132,9 @@ function organization_jsonld(): array
         ],
         'knowsAbout' => [
             'грузовые подъёмники',
+            'мачтовые подъёмники',
             'шахтные подъёмники',
             'консольные подъёмники',
-            'сервисные (малые грузовые) подъёмники',
-            'коттеджные лифты',
-            'грузовые платформы',
-            'ТР ТС 011/2011',
         ],
     ];
     // Улица добавляется только если в адресе указано что-то кроме города:
@@ -276,7 +273,7 @@ function article_jsonld(array $article): array
         'headline' => $article['title'],
         'description' => $article['description'],
         'datePublished' => $article['date'],
-        'dateModified' => $article['dateModified'] ?? $article['date'],
+        'dateModified' => $article['updated'] ?? $article['dateModified'] ?? $article['date'],
         'inLanguage' => 'ru',
         'image' => [
             '@type' => 'ImageObject',

@@ -1,6 +1,6 @@
 <?php
 /**
- * Блок «Бесплатный предварительный расчёт» — переиспользуется на главной и в /kontakty.
+ * Блок заявки на расчёт стоимости — переиспользуется на главной и в /kontakty.
  * JS-логика в /assets/app.js (id калькулятора — #calcForm).
  */
 
@@ -33,16 +33,16 @@ $cc = site_content()['calculator'];
     </label>
 
     <label>
-      <span>02 · ГРУЗОПОДЪЁМНОСТЬ</span>
+      <span>02 · МАССА ГРУЗА</span>
       <select name="capacity">
-        <?php foreach ($cc['capacities'] as $i => $cap): ?><option<?= $i === 1 ? ' selected' : '' ?>><?= e($cap) ?></option><?php endforeach; ?>
+        <?php foreach ($cc['capacities'] as $cap): ?><option><?= e($cap) ?></option><?php endforeach; ?>
       </select>
     </label>
 
     <div class="form-row">
       <label>
         <span>03 · ВЫСОТА ПОДЪЁМА</span>
-        <input type="number" name="height" placeholder="Высота в мм, напр. 3000" min="0" inputmode="numeric">
+        <input type="number" name="height" placeholder="Высота, мм" min="0" inputmode="numeric">
       </label>
       <label>
         <span>04 · ГАБАРИТЫ ПЛАТФОРМЫ</span>
@@ -83,7 +83,7 @@ $cc = site_content()['calculator'];
 
     <div class="request-preview">
       <small>ВАША ЗАЯВКА</small>
-      <p id="requestPreview">Заявка на расчёт: Грузовой подъёмник, до 500 кг, 2 остановки. Нужна консультация инженера и предварительная стоимость.</p>
+      <p id="requestPreview">Заявка на расчёт: Мачтовый подъёмник, уточнить по грузу, 2 остановки. Просьба уточнить параметры и возможность расчёта.</p>
     </div>
 
     <div class="form-consents">

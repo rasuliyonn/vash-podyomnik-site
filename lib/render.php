@@ -133,14 +133,14 @@ function render_footer(): void
         <?php brand_mark_svg(); ?>
         <span>
           <b>ВАШ ПОДЪЁМНИК</b>
-          <small>Проектирование · производство · монтаж</small>
+          <small>Производство грузовых подъёмников</small>
         </span>
       </div>
       <h2>Поднимем вашу задачу<br><em>на нужный уровень</em></h2>
     </div>
     <div class="footer-action">
-      <p>Получите консультацию инженера и предварительный расчёт оборудования под ваш объект.</p>
-      <a class="primary-button" href="/raschet">Рассчитать проект<span aria-hidden="true">↗</span></a>
+      <p>Расскажите о задаче и уточните возможность расчёта для вашего объекта.</p>
+      <a class="primary-button" href="/raschet">Рассчитать стоимость<span aria-hidden="true">↗</span></a>
     </div>
   </div>
   <div class="footer-cols">
@@ -148,11 +148,9 @@ function render_footer(): void
       <h3>Оборудование</h3>
       <a href="/oborudovanie">Каталог оборудования</a>
       <a href="/gruzovye-podemniki-po-proektu">По индивидуальному проекту</a>
+      <a href="/equipment/mastovye">Мачтовые подъёмники</a>
       <a href="/equipment/shaftnye">Шахтные подъёмники</a>
       <a href="/equipment/konsolnye">Консольные подъёмники</a>
-      <a href="/equipment/servisnye">Сервисные подъёмники</a>
-      <a href="/equipment/kottedzhnye">Коттеджные лифты</a>
-      <a href="/equipment/platformy">Грузовые платформы</a>
     </div>
     <div>
       <h3>Компания</h3>
@@ -185,7 +183,7 @@ function render_footer(): void
     </div>
   </div>
   <div class="footer-bottom">
-    <span>© 2026 · Ростов-на-Дону · Работаем по России</span>
+    <span>© 2026 · Ростов-на-Дону · Отправка по России по согласованию</span>
     <div class="footer-links">
       <a href="/privacy">Политика конфиденциальности</a>
       <a href="/terms">Пользовательское соглашение</a>
