@@ -11,6 +11,7 @@ require_once __DIR__ . '/../lib/equipment.php';
 require_once __DIR__ . '/../lib/db.php';
 require_once __DIR__ . '/../lib/blog.php';
 require_once __DIR__ . '/../lib/works_images.php';
+require_once __DIR__ . '/../lib/reviews.php';
 
 $c = site_content();
 $works = works_list();
@@ -202,12 +203,21 @@ page_start(
         <h2>Отзывы <em>о компании</em></h2>
       </div>
     </div>
-    <p class="blog-lead" style="font-size: 16px; max-width: 760px">Полные тексты отзывов о производстве и оборудовании «Ваш Подъёмник» публикуются на Яндекс.Картах и в 2ГИС — там отзывы проходят модерацию площадок, их можно прочитать и при необходимости задать вопрос компании. Переходите по ссылкам, чтобы посмотреть адрес производства и оставить свой отзыв после заказа.</p>
-    <?php $mapLinks = company_map_links(); if ($mapLinks !== []): ?>
-    <div class="section-more-links">
-      <?php foreach ($mapLinks as $mapLink): ?><a class="text-link" href="<?= e($mapLink['href']) ?>" rel="noopener noreferrer">Отзывы в <?= e($mapLink['label']) === 'Яндекс.Карты' ? 'Яндекс.Картах' : e($mapLink['label']) ?><span aria-hidden="true"> ↗</span></a><?php endforeach; ?>
+    <p class="blog-lead" style="font-size: 16px; max-width: 760px">На Авито у продавца «ВашПодъемник61» — рейтинг 5,0 из 5 по 23 отзывам. Ниже — отзывы клиентов о производстве и установке подъёмников оттуда; переход по ссылкам ведёт на страницы с полными списками отзывов, адресом производства и формой своего отзыва после заказа.</p>
+    <div class="reviews-list">
+      <?php foreach (array_slice(company_reviews(), 0, 3) as $review): ?>
+      <figure class="review-card">
+        <?php if (!empty($review['score'])): ?><p class="review-stars" aria-label="Оценка автора: <?= (int) $review['score'] ?> из 5"><?= str_repeat('★', (int) $review['score']) ?><?= str_repeat('☆', 5 - (int) $review['score']) ?></p><?php endif; ?>
+        <blockquote>«<?= e($review['text']) ?>»</blockquote>
+        <figcaption><b><?= e($review['author']) ?></b> · <?= e($review['date']) ?> · отзыв на Авито</figcaption>
+      </figure>
+      <?php endforeach; ?>
     </div>
-    <?php endif; ?>
+    <div class="section-more-links">
+      <?php if (avito_profile_url() !== ''): ?><a class="text-link" href="<?= e(avito_profile_url()) ?>" rel="noopener noreferrer">Все отзывы на Авито<span aria-hidden="true"> ↗</span></a><?php endif; ?>
+      <a class="text-link" href="/kontakty#reviews">Отзывы о компании на сайте<span aria-hidden="true"> →</span></a>
+      <?php $mapLinks = company_map_links(); if ($mapLinks !== []): ?><?php foreach ($mapLinks as $mapLink): ?><a class="text-link" href="<?= e($mapLink['href']) ?>" rel="noopener noreferrer">Отзывы в <?= e($mapLink['label']) === 'Яндекс.Карты' ? 'Яндекс.Картах' : e($mapLink['label']) ?><span aria-hidden="true"> ↗</span></a><?php endforeach; ?><?php endif; ?>
+    </div>
   </section>
 
   <?php require __DIR__ . '/partials/calculator.php'; ?>
