@@ -4575,6 +4575,58 @@ main, .section { overflow-x: hidden; }
   color: var(--muted, #8b9491);
   font-size: 13px;
 }
+/* Номерная пагинация блога: все страницы доступны с любой /blog?page=N */
+.blog-pagination-pages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.blog-pagination-pages a,
+.blog-pagination-pages span {
+  align-items: center;
+  border: 1px solid var(--line, #2a3836);
+  color: var(--white, #f4f4f2);
+  display: inline-flex;
+  font-size: 14px;
+  height: 38px;
+  justify-content: center;
+  min-width: 38px;
+  padding: 0 8px;
+  text-decoration: none;
+}
+.blog-pagination-pages a:hover {
+  border-color: var(--red, #d3191d);
+}
+.blog-pagination-pages span[aria-current="page"] {
+  background: var(--red, #d3191d);
+  border-color: transparent;
+  color: #fff;
+  font-weight: 700;
+}
+
+/* ── Блок отзывов (/kontakty#reviews): честные ссылки на карточки, без выдуманных текстов ── */
+.reviews-block {
+  border-top: 1px solid var(--line, #2a3836);
+  margin-top: 36px;
+  padding-top: 28px;
+}
+.reviews-block h2 {
+  margin: 0 0 12px;
+}
+.reviews-block p {
+  line-height: 1.6;
+  max-width: 720px;
+}
+.reviews-block-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+}
 
 /* ── Picture внутри карточек работ: занимает всю карточку ── */
 .works-card picture,

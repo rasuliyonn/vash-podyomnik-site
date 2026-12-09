@@ -79,6 +79,9 @@ page_start(
   <?php
   $related = [];
   foreach (($article['related'] ?? []) as $relatedSlug) {
+      if ($relatedSlug === $article['slug']) {
+          continue; // статья не ссылается на саму себя в блоке «Читайте также»
+      }
       $rel = blog_find($relatedSlug);
       if ($rel) {
           $related[] = $rel;

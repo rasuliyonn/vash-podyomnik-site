@@ -175,14 +175,14 @@ function render_header(string $canonicalPath = ''): void
   </nav>
   <div class="header-actions">
     <?php if (CONTACT_PHONE !== ''): ?><a class="header-phone" href="<?= e(tel_href(CONTACT_PHONE)) ?>"><?= e(CONTACT_PHONE) ?></a><?php endif; ?>
-    <a class="header-cta" href="/raschet"><span class="header-cta-label"><span class="header-cta-long">Получить </span>расчёт</span><span class="header-cta-arrow" aria-hidden="true">↗</span></a>
+    <?php if ($here === '/raschet'): ?><span class="header-cta" aria-current="page"><span class="header-cta-label"><span class="header-cta-long">Получить </span>расчёт</span><span class="header-cta-arrow" aria-hidden="true">↗</span></span><?php else: ?><a class="header-cta" href="/raschet"><span class="header-cta-label"><span class="header-cta-long">Получить </span>расчёт</span><span class="header-cta-arrow" aria-hidden="true">↗</span></a><?php endif; ?>
   </div>
 </header>
 <nav class="mobile-bottom-nav" aria-label="Мобильная навигация">
   <?php foreach (nav_links() as $link): ?>
   <?php if ($link['href'] === $here): ?><a aria-current="page"><?= e($link['label']) ?></a><?php else: ?><a href="<?= e($link['href']) ?>"><?= e($link['label']) ?></a><?php endif; ?>
   <?php endforeach; ?>
-  <a href="/raschet" class="mobile-nav-cta"><span><span class="nav-cta-long">Получить </span>расчёт</span></a>
+  <?php if ($here === '/raschet'): ?><span class="mobile-nav-cta" aria-current="page"><span><span class="nav-cta-long">Получить </span>расчёт</span></span><?php else: ?><a href="/raschet" class="mobile-nav-cta"><span><span class="nav-cta-long">Получить </span>расчёт</span></a><?php endif; ?>
 </nav>
 <?php
 }
@@ -219,7 +219,7 @@ function render_footer(): void
     </div>
     <div class="footer-action">
       <p>Расскажите о задаче и уточните возможность расчёта для вашего объекта.</p>
-      <a class="primary-button" href="/raschet">Рассчитать стоимость<span aria-hidden="true">↗</span></a>
+      <?php if (current_path() === '/raschet'): ?><span class="primary-button" aria-current="page">Рассчитать стоимость<span aria-hidden="true">↗</span></span><?php else: ?><a class="primary-button" href="/raschet">Рассчитать стоимость<span aria-hidden="true">↗</span></a><?php endif; ?>
     </div>
   </div>
   <div class="footer-cols">
@@ -303,7 +303,7 @@ function render_cookie_banner(): void
     <div class="cookie-notice" id="cookieNotice" role="dialog" aria-modal="false" aria-labelledby="cookieNoticeTitle" aria-describedby="cookieNoticeText" data-analytics="<?= $state['analytics'] ? '1' : '0' ?>" data-ym-id="<?= e($ymId) ?>"<?= $hidden ?>>
       <div class="cookie-notice-body">
         <p class="cookie-notice-title" id="cookieNoticeTitle">Файлы cookie</p>
-        <p id="cookieNoticeText">Необходимые файлы cookie обеспечивают работу сайта. Аналитические cookie (Яндекс.Метрика) помогают понять, как используется сайт, и включаются только с вашего согласия. Подробнее — в <a href="/cookies">Политике использования cookie</a>.</p>
+        <p id="cookieNoticeText">Необходимые файлы cookie обеспечивают работу сайта. Аналитические cookie (Яндекс.Метрика) помогают понять, как используется сайт, и включаются только с вашего согласия. Подробнее — в <?php if (current_path() === '/cookies'): ?>Политике использования cookie (вы открыли её на этой странице).<?php else: ?><a href="/cookies">Политике использования cookie</a><?php endif; ?>.</p>
         <div class="cookie-notice-settings" id="cookieNoticeSettings" hidden>
           <label class="cookie-option">
             <input type="checkbox" checked disabled>
@@ -320,7 +320,7 @@ function render_cookie_banner(): void
         <button type="button" class="cookie-notice-reject" id="cookieNoticeAcceptNecessary">Только необходимые</button>
         <button type="button" class="cookie-notice-settings-btn" id="cookieNoticeSettingsToggle" aria-expanded="false">Настроить</button>
         <button type="button" class="cookie-notice-accept" id="cookieNoticeSave" hidden>Сохранить выбор</button>
-        <a class="cookie-notice-more" href="/cookies">Что это значит</a>
+        <?php if (current_path() !== '/cookies'): ?><a class="cookie-notice-more" href="/cookies">Что это значит</a><?php endif; ?>
       </div>
       <noscript><p class="cookie-notice-noscript">Без JavaScript аналитика не загружается. Настройки cookie можно изменить, включив JavaScript.</p></noscript>
     </div>
@@ -357,7 +357,7 @@ function page_start(string $title, string $description, string $canonicalPath, a
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/pt-sans-narrow-700-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/pt-sans-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=6">
+<link rel="stylesheet" href="/assets/site.css?v=7">
 <link rel="stylesheet" href="/assets/responsive.css?v=3">
 <meta property="og:type" content="<?= e($ogType) ?>">
 <meta property="og:locale" content="ru_RU">

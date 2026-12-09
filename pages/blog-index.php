@@ -30,6 +30,25 @@ $pageArticles = array_slice($articles, ($pageNum - 1) * $perPage, $perPage);
 $urls = array_map(fn($a) => '/blog/' . $a['slug'], $pageArticles);
 $canonicalPath = $pageNum === 1 ? '/blog' : '/blog?page=' . $pageNum;
 
+// Уникальные title/H1/description для каждой страницы пагинации: одинаковые
+// значения на /blog?page=2..N аудит помечает как дубли H1. Отличие страницы —
+// её номер и состав статей на ней (разделы материалов).
+$pageFrom = ($pageNum - 1) * $perPage + 1;
+$pageTo = min($count, $pageNum * $perPage);
+$pageCategories = [];
+foreach ($pageArticles as $pageArticle) {
+    $pageCategory = (string) ($pageArticle['category'] ?? '');
+    if ($pageCategory !== '' && !in_array($pageCategory, $pageCategories, true)) {
+        $pageCategories[] = $pageCategory;
+    }
+}
+$blogTitle = $pageNum === 1
+    ? 'Блог о грузовых подъёмниках — гайды и статьи'
+    : 'Блог о грузовых подъёмниках — страница ' . $pageNum . ' из ' . $totalPages . ': гайды и статьи';
+$blogDescription = $pageNum === 1
+    ? 'Статьи о выборе, монтаже, эксплуатации и документах для грузовых подъёмников. Материалы компании «Ваш Подъёмник» из Ростова-на-Дону.'
+    : meta_truncate('Страница ' . $pageNum . ' из ' . $totalPages . ' блога «Ваш Подъёмник»: статьи разделов ' . implode(', ', array_slice($pageCategories, 0, 4)) . ' о выборе, монтаже и эксплуатации грузовых подъёмников.', 160);
+
 $jsonld = [
     breadcrumb_jsonld([
         ['name' => 'Главная', 'path' => '/'],
@@ -39,8 +58,8 @@ $jsonld = [
 ];
 
 page_start(
-    'Блог о грузовых подъёмниках — гайды и статьи | Ваш Подъёмник',
-    'Статьи о выборе, монтаже, эксплуатации и документах для грузовых подъёмников. Материалы компании «Ваш Подъёмник» из Ростова-на-Дону.',
+    $blogTitle,
+    $blogDescription,
     $canonicalPath,
     ['jsonld' => $jsonld]
 );
@@ -66,8 +85,12 @@ page_start(
   </section>
   <?php endif; ?>
 
+  <?php if ($pageNum === 1): ?>
   <h1>Блог о <em>грузовых подъёмниках</em></h1>
-  <p class="blog-lead">Материалы о выборе, производстве, поставке и эксплуатации грузовых подъёмников: параметры, стоимость, документы и условия работ. <?= $count ?> статей.</p>
+  <?php else: ?>
+  <h1>Блог о <em>грузовых подъёмниках</em> — страница <?= $pageNum ?></h1>
+  <?php endif; ?>
+  <p class="blog-lead">Материалы о выборе, производстве, поставке и эксплуатации грузовых подъёмников: параметры, стоимость, документы и условия работ. <?= $count ?> статей.<?php if ($pageNum > 1): ?> Страница <?= $pageNum ?> из <?= $totalPages ?>: статьи с <?= $pageFrom ?> по <?= $pageTo ?>.<?php endif; ?></p>
 
   <p class="blog-meta" style="margin-top: 16px">
     <?php foreach ($categories as $cat => $n): ?>
@@ -93,10 +116,22 @@ page_start(
   </div>
 
   <?php if ($totalPages > 1): ?>
+  <?php /* Номерная пагинация на каждой странице блога: без неё статьи со
+        страниц ?page=5..10 достижимы только цепочкой «Следующая» (глубина
+        вложений до 11 кликов от главной). Ссылки на все страницы держат
+        любую статью на глубине не более 3 кликов. */ ?>
   <nav class="blog-pagination" aria-label="Страницы блога">
-    <?php if ($pageNum > 1): ?><a href="<?= $pageNum === 2 ? '/blog' : '/blog?page=' . ($pageNum - 1) ?>">← Предыдущая</a><?php endif; ?>
-    <span>Страница <?= $pageNum ?> из <?= $totalPages ?></span>
-    <?php if ($pageNum < $totalPages): ?><a href="/blog?page=<?= $pageNum + 1 ?>">Следующая →</a><?php endif; ?>
+    <?php if ($pageNum > 1): ?><a href="<?= $pageNum === 2 ? '/blog' : '/blog?page=' . ($pageNum - 1) ?>">← Предыдущая</a><?php else: ?><span aria-hidden="true"></span><?php endif; ?>
+    <ol class="blog-pagination-pages">
+      <?php for ($p = 1; $p <= $totalPages; $p++): ?>
+      <?php if ($p === $pageNum): ?>
+      <li><span aria-current="page" aria-label="Страница <?= $p ?> (текущая)"><?= $p ?></span></li>
+      <?php else: ?>
+      <li><a href="<?= $p === 1 ? '/blog' : '/blog?page=' . $p ?>" aria-label="Страница <?= $p ?> блога"><?= $p ?></a></li>
+      <?php endif; ?>
+      <?php endfor; ?>
+    </ol>
+    <?php if ($pageNum < $totalPages): ?><a href="/blog?page=<?= $pageNum + 1 ?>">Следующая →</a><?php else: ?><span aria-hidden="true"></span><?php endif; ?>
   </nav>
   <?php endif; ?>
 
