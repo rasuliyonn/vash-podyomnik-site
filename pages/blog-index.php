@@ -14,7 +14,21 @@ $tops = blog_top_articles();
 $articles = array_merge($tops, array_values(array_filter($articles, fn($a) => !article_is_top($a))));
 $count = count($articles);
 $categories = blog_categories();
-$urls = array_map(fn($a) => '/blog/' . $a['slug'], $articles);
+
+// Пагинация: на /blog не выводятся сразу все статьи (было >100 ссылок на
+// странице). Полный список остаётся в sitemap.xml, страницы блога связаны
+// ссылками «Предыдущая/Следующая».
+$perPage = 24;
+$totalPages = max(1, (int) ceil($count / $perPage));
+$pageNum = (int) ($_GET['page'] ?? 1);
+if ($pageNum < 1 || $pageNum > $totalPages) {
+    $_SERVER['SCRIPT_NAME'] = '/404';
+    require __DIR__ . '/not-found.php';
+    return;
+}
+$pageArticles = array_slice($articles, ($pageNum - 1) * $perPage, $perPage);
+$urls = array_map(fn($a) => '/blog/' . $a['slug'], $pageArticles);
+$canonicalPath = $pageNum === 1 ? '/blog' : '/blog?page=' . $pageNum;
 
 $jsonld = [
     breadcrumb_jsonld([
@@ -27,7 +41,7 @@ $jsonld = [
 page_start(
     'Блог о грузовых подъёмниках — гайды и статьи | Ваш Подъёмник',
     'Статьи о выборе, монтаже, эксплуатации и документах для грузовых подъёмников. Материалы компании «Ваш Подъёмник» из Ростова-на-Дону.',
-    '/blog',
+    $canonicalPath,
     ['jsonld' => $jsonld]
 );
 ?>
@@ -36,7 +50,7 @@ page_start(
     <a href="/">Главная</a><span aria-hidden="true">›</span><span aria-current="page">Блог</span>
   </nav>
 
-  <?php if ($tops): ?>
+  <?php if ($tops && $pageNum === 1): ?>
   <section class="top-articles blog-top" id="top-articles">
     <h2 class="top-articles-heading">ТОП СТАТЬИ</h2>
     <div class="top-articles-grid">
@@ -52,7 +66,7 @@ page_start(
   </section>
   <?php endif; ?>
 
-  <h1>Блог</h1>
+  <h1>Блог о <em>грузовых подъёмниках</em></h1>
   <p class="blog-lead">Материалы о выборе, производстве, поставке и эксплуатации грузовых подъёмников: параметры, стоимость, документы и условия работ. <?= $count ?> статей.</p>
 
   <p class="blog-meta" style="margin-top: 16px">
@@ -62,7 +76,7 @@ page_start(
   </p>
 
   <div class="blog-grid">
-    <?php foreach ($articles as $article): ?>
+    <?php foreach ($pageArticles as $article): ?>
     <a class="blog-card" href="/blog/<?= e($article['slug']) ?>">
       <div class="blog-card-head">
         <span class="blog-cat"><?= e($article['category']) ?></span>
@@ -77,6 +91,14 @@ page_start(
     </a>
     <?php endforeach; ?>
   </div>
+
+  <?php if ($totalPages > 1): ?>
+  <nav class="blog-pagination" aria-label="Страницы блога">
+    <?php if ($pageNum > 1): ?><a href="<?= $pageNum === 2 ? '/blog' : '/blog?page=' . ($pageNum - 1) ?>">← Предыдущая</a><?php endif; ?>
+    <span>Страница <?= $pageNum ?> из <?= $totalPages ?></span>
+    <?php if ($pageNum < $totalPages): ?><a href="/blog?page=<?= $pageNum + 1 ?>">Следующая →</a><?php endif; ?>
+  </nav>
+  <?php endif; ?>
 
   <div class="section-more" style="margin-top: 44px">
     <a class="primary-button" href="/raschet">Получить расчёт<span aria-hidden="true"> →</span></a>

@@ -92,6 +92,7 @@ function author_person(): array
         '@id' => SITE_URL . '/#author',
         'name' => CONTENT_AUTHOR_NAME,
         'jobTitle' => CONTENT_AUTHOR_ROLE,
+        'url' => SITE_URL . '/o-kompanii#ekspert',
         'worksFor' => ['@id' => SITE_URL . '/#organization'],
     ];
 }
@@ -113,6 +114,7 @@ function organization_jsonld(): array
         ],
         'image' => abs_url('/assets/og-cover.png'),
         'email' => CONTACT_EMAIL,
+        'founder' => author_person(),
         'address' => [
             '@type' => 'PostalAddress',
             'addressLocality' => COMPANY_CITY,

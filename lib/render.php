@@ -65,6 +65,73 @@ function profile_links(): array
 }
 
 /**
+ * Ссылки компании на картах для футера, контактов и блока отзывов.
+ * Сначала — реальные URL подтверждённых карточек (PROFILE_*_URL); пока
+ * владелец их не задал, используются поисковые URL карт по названию и
+ * адресу компании (MAPS_SEARCH_*_URL) — без выдуманных ID карточек.
+ */
+function company_map_links(): array
+{
+    $real = profile_links();
+    if ($real !== []) {
+        return $real;
+    }
+    $out = [];
+    if (defined('MAPS_SEARCH_2GIS_URL') && MAPS_SEARCH_2GIS_URL !== '') {
+        $out[] = ['href' => MAPS_SEARCH_2GIS_URL, 'label' => '2ГИС'];
+    }
+    if (defined('MAPS_SEARCH_YANDEX_URL') && MAPS_SEARCH_YANDEX_URL !== '') {
+        $out[] = ['href' => MAPS_SEARCH_YANDEX_URL, 'label' => 'Яндекс.Карты'];
+    }
+    if (defined('MAPS_SEARCH_GOOGLE_URL') && MAPS_SEARCH_GOOGLE_URL !== '') {
+        $out[] = ['href' => MAPS_SEARCH_GOOGLE_URL, 'label' => 'Google Карты'];
+    }
+    return $out;
+}
+
+/** Ссылка в футере без циклической ссылки на текущую страницу. */
+function footer_link(string $href, string $label): string
+{
+    if ($href === current_path()) {
+        return '<a aria-current="page">' . e($label) . '</a>';
+    }
+    return '<a href="' . e($href) . '">' . e($label) . '</a>';
+}
+
+/**
+ * Блок «Эксперт и автор» (E-E-A-T): реальное ответственное лицо компании,
+ * роль и подтверждённые сведения о производстве. Без выдуманных фото,
+ * сертификатов и стажа: на странице «О компании» блок расширен фотографией
+ * оборудования собственного производства.
+ */
+function author_block_html(bool $expanded = false): string
+{
+    $initials = '';
+    foreach ((array) preg_split('/\s+/u', CONTENT_AUTHOR_NAME) as $word) {
+        if ($word !== '') {
+            $initials .= mb_strtoupper(mb_substr((string) $word, 0, 1));
+        }
+        if (mb_strlen($initials) >= 2) {
+            break;
+        }
+    }
+    $html = '<section class="author-block" id="ekspert" aria-labelledby="authorBlockTitle">'
+        . '<div class="author-avatar" aria-hidden="true">' . e($initials) . '</div>'
+        . '<div class="author-info">'
+        . '<h2 class="author-block-title" id="authorBlockTitle">Эксперт и автор материалов</h2>'
+        . '<p class="author-name">' . e(CONTENT_AUTHOR_NAME) . '</p>'
+        . '<p class="author-role">' . e(CONTENT_AUTHOR_ROLE) . '</p>'
+        . '<p>Производство компании находится в Ростове-на-Дону; основной вид деятельности по ЕГРИП — производство подъёмно-транспортного оборудования (ОКВЭД 28.22), государственная регистрация — с 25 февраля 2025 года. Подбирает параметры подъёмников под объект и отвечает за производство мачтовых, шахтных и консольных моделей; состав документов о соответствии для конкретной модели фиксируется в договоре.</p>';
+    if ($expanded) {
+        $html .= '<figure class="author-photo"><img src="/assets/equipment-shaftnye.webp" width="533" height="800" alt="Шахтный грузовой подъёмник собственного производства «Ваш Подъёмник»" loading="lazy"></figure>';
+    } else {
+        $html .= '<p><a class="text-link" href="/o-kompanii#ekspert">Подробнее об эксперте — на странице «О компании»</a></p>';
+    }
+    $html .= '</div></section>';
+    return $html;
+}
+
+/**
  * Знак компании, встроенный SVG (прозрачный фон, для тёмного интерфейса).
  */
 function brand_mark_svg(): void
@@ -77,11 +144,22 @@ function brand_mark_svg(): void
   </svg><?php
 }
 
-function render_header(): void
+function render_header(string $canonicalPath = ''): void
 {
+    $here = current_path();
+    $isHome = $canonicalPath === '/' || $here === '/';
     ?>
 <a class="skip-link" href="#top">Перейти к содержимому</a>
 <header class="site-header">
+  <?php if ($isHome): ?>
+  <span class="brand" aria-current="page">
+    <?php brand_mark_svg(); ?>
+    <span>
+      <b>ВАШ ПОДЪЁМНИК</b>
+      <small>Ростов-на-Дону · вся Россия</small>
+    </span>
+  </span>
+  <?php else: ?>
   <a class="brand" href="/">
     <?php brand_mark_svg(); ?>
     <span>
@@ -89,9 +167,10 @@ function render_header(): void
       <small>Ростов-на-Дону · вся Россия</small>
     </span>
   </a>
+  <?php endif; ?>
   <nav aria-label="Основная навигация">
     <?php foreach (nav_links() as $link): ?>
-    <a href="<?= e($link['href']) ?>"><?= e($link['label']) ?></a>
+    <?php if ($link['href'] === $here): ?><a aria-current="page"><?= e($link['label']) ?></a><?php else: ?><a href="<?= e($link['href']) ?>"><?= e($link['label']) ?></a><?php endif; ?>
     <?php endforeach; ?>
   </nav>
   <div class="header-actions">
@@ -101,7 +180,7 @@ function render_header(): void
 </header>
 <nav class="mobile-bottom-nav" aria-label="Мобильная навигация">
   <?php foreach (nav_links() as $link): ?>
-  <a href="<?= e($link['href']) ?>"><?= e($link['label']) ?></a>
+  <?php if ($link['href'] === $here): ?><a aria-current="page"><?= e($link['label']) ?></a><?php else: ?><a href="<?= e($link['href']) ?>"><?= e($link['label']) ?></a><?php endif; ?>
   <?php endforeach; ?>
   <a href="/raschet" class="mobile-nav-cta"><span><span class="nav-cta-long">Получить </span>расчёт</span></a>
 </nav>
@@ -146,28 +225,28 @@ function render_footer(): void
   <div class="footer-cols">
     <div>
       <h3>Оборудование</h3>
-      <a href="/oborudovanie">Каталог оборудования</a>
-      <a href="/gruzovye-podemniki-po-proektu">По индивидуальному проекту</a>
-      <a href="/equipment/mastovye">Мачтовые подъёмники</a>
-      <a href="/equipment/shaftnye">Шахтные подъёмники</a>
-      <a href="/equipment/konsolnye">Консольные подъёмники</a>
+      <?= footer_link('/oborudovanie', 'Каталог оборудования') ?>
+      <?= footer_link('/gruzovye-podemniki-po-proektu', 'По индивидуальному проекту') ?>
+      <?= footer_link('/equipment/mastovye', 'Мачтовые подъёмники') ?>
+      <?= footer_link('/equipment/shaftnye', 'Шахтные подъёмники') ?>
+      <?= footer_link('/equipment/konsolnye', 'Консольные подъёмники') ?>
     </div>
     <div>
       <h3>Компания</h3>
-      <a href="/o-kompanii">О компании</a>
-      <a href="/montazh-gruzovogo-podemnika">Монтаж подъёмников</a>
-      <a href="/rostov-na-donu">Подъёмники в Ростове-на-Дону</a>
-      <a href="/nashi-raboty">Наши работы</a>
-      <a href="/voprosy">Вопросы и ответы</a>
-      <a href="/blog">Блог</a>
-      <a href="/top-articles">Топ статей</a>
-      <a href="/raschet">Расчёт стоимости</a>
-      <a href="/kontakty">Контакты</a>
+      <?= footer_link('/o-kompanii', 'О компании') ?>
+      <?= footer_link('/montazh-gruzovogo-podemnika', 'Монтаж подъёмников') ?>
+      <?= footer_link('/rostov-na-donu', 'Подъёмники в Ростове-на-Дону') ?>
+      <?= footer_link('/nashi-raboty', 'Наши работы') ?>
+      <?= footer_link('/voprosy', 'Вопросы и ответы') ?>
+      <?= footer_link('/blog', 'Блог') ?>
+      <?= footer_link('/top-articles', 'Топ статей') ?>
+      <?= footer_link('/raschet', 'Расчёт стоимости') ?>
+      <?= footer_link('/kontakty', 'Контакты') ?>
     </div>
     <div>
       <h3>Документы</h3>
       <?php foreach (legal_document_links() as $doc): ?>
-      <a href="<?= e($doc['href']) ?>"><?= e($doc['label']) ?></a>
+      <?= footer_link($doc['href'], $doc['label']) ?>
       <?php endforeach; ?>
     </div>
     <div>
@@ -178,18 +257,18 @@ function render_footer(): void
         <?php if (MAX_PROFILE_URL !== ''): ?><br><a href="<?= e(MAX_PROFILE_URL) ?>" rel="noopener noreferrer">Мессенджер MAX</a><?php endif; ?>
         <?php if (CONTACT_HOURS !== ''): ?><br><?= e(CONTACT_HOURS) ?><?php endif; ?>
         <br><a href="<?= e('mailto:' . CONTACT_EMAIL) ?>"><?= e(CONTACT_EMAIL) ?></a>
-        <?php foreach (profile_links() as $profile): ?><br><a href="<?= e($profile['href']) ?>" rel="noopener noreferrer">Мы в: <?= e($profile['label']) ?></a><?php endforeach; ?>
+        <?php $mapLinks = company_map_links(); if ($mapLinks !== []): ?><br>Компания на картах: <?php foreach ($mapLinks as $mi => $mapLink): ?><?= $mi > 0 ? ' · ' : '' ?><a href="<?= e($mapLink['href']) ?>" rel="noopener noreferrer"><?= e($mapLink['label']) ?></a><?php endforeach; ?><?php if (current_path() !== '/kontakty'): ?> · <a href="/kontakty#reviews">Отзывы</a><?php endif; ?><?php endif; ?>
       </p>
     </div>
   </div>
   <div class="footer-bottom">
     <span>© 2026 · Ростов-на-Дону · Отправка по России по согласованию</span>
     <div class="footer-links">
-      <a href="/privacy">Политика конфиденциальности</a>
-      <a href="/terms">Пользовательское соглашение</a>
-      <a href="/cookies">Cookie</a>
+      <?= footer_link('/privacy', 'Политика конфиденциальности') ?>
+      <?= footer_link('/terms', 'Пользовательское соглашение') ?>
+      <?= footer_link('/cookies', 'Cookie') ?>
       <button type="button" class="footer-cookie-settings" id="cookieSettingsOpen">Настройки cookie</button>
-      <a href="/">НА ГЛАВНУЮ ↑</a>
+      <?= footer_link('/', 'НА ГЛАВНУЮ ↑') ?>
     </div>
   </div>
 </footer>
@@ -307,14 +386,14 @@ function page_start(string $title, string $description, string $canonicalPath, a
 </head>
 <body>
 <?php
-    render_header();
+    render_header($canonicalPath);
 }
 
 function page_end(): void
 {
     render_footer();
     render_cookie_banner();
-    echo '<script src="/assets/app.js" defer></script>' . "\n";
+    echo '<script src="/assets/app.js?v=2" defer></script>' . "\n";
     echo '<script src="/assets/cookie-consent.js" defer></script>' . "\n";
     render_analytics();
     echo "</body>\n</html>\n";

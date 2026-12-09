@@ -74,6 +74,8 @@ page_start(
   </div>
   <?php endif; ?>
 
+  <?= author_block_html() ?>
+
   <?php
   $related = [];
   foreach (($article['related'] ?? []) as $relatedSlug) {

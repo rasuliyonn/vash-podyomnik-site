@@ -29,6 +29,17 @@ function blog_articles(): array
 
 function blog_find(string $slug): ?array
 {
+    // Быстрый путь: файл статьи называется точно по slug, поэтому не нужно
+    // загружать все статьи ради одной (экономия TTFB на страницах статей).
+    if (preg_match('/^[a-z0-9-]+$/', $slug)) {
+        $file = ARTICLES_DIR . '/' . $slug . '.php';
+        if (is_file($file)) {
+            $article = require $file;
+            if (is_array($article) && ($article['slug'] ?? null) === $slug) {
+                return $article;
+            }
+        }
+    }
     $articles = blog_articles();
     return $articles[$slug] ?? null;
 }

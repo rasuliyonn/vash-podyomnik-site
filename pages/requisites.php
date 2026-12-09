@@ -47,7 +47,13 @@ page_start(
         <?php if (company_inn_value() !== ''): ?><p>2.1. ИНН: <?= e(company_inn_value()) ?>.</p><?php endif; ?>
         <?php if (company_ogrnip_value() !== ''): ?><p>2.2. ОГРНИП: <?= e(company_ogrnip_value()) ?>.</p><?php endif; ?>
         <p>2.3. Проверить сведения о государственной регистрации индивидуального предпринимателя можно в Едином государственном реестре индивидуальных предпринимателей (ЕГРИП) на сайте ФНС России: <a href="https://egrul.nalog.ru/" target="_blank" rel="noopener noreferrer">egrul.nalog.ru</a>.</p>
-        <?php if (company_inn_value() === ''): ?><p>ИНН не опубликован, поскольку предоставленное значение не прошло проверку контрольной суммы.</p><?php endif; ?>
+        <?php if (company_inn_value() === ''): ?>
+          <?php if (preg_replace('/\D/', '', (string) COMPANY_INN) !== ''): ?>
+            <p>2.4. Указанное значение ИНН не прошло проверку контрольной суммы и не публикуется.</p>
+          <?php else: ?>
+            <p>2.4. ИНН: сведения предоставляются по запросу на <a href="<?= e('mailto:' . CONTACT_EMAIL) ?>"><?= e(CONTACT_EMAIL) ?></a> и указываются в проекте договора.</p>
+          <?php endif; ?>
+        <?php endif; ?>
       <?php else: ?>
         <p>Сведения о государственной регистрации индивидуального предпринимателя предоставляются по запросу на <a href="<?= e('mailto:' . CONTACT_EMAIL) ?>"><?= e(CONTACT_EMAIL) ?></a> и указываются в проекте договора.</p>
         <p>Проверить факт государственной регистрации можно в Едином государственном реестре индивидуальных предпринимателей (ЕГРИП) на сайте ФНС России: <a href="https://egrul.nalog.ru/" target="_blank" rel="noopener noreferrer">egrul.nalog.ru</a>.</p>

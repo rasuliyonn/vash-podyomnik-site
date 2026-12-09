@@ -131,6 +131,8 @@ function landing_render_blocks(array $blocks): void
     </ul>
   </div>
 
+  <?= author_block_html() ?>
+
   <div class="article-faq" style="margin-bottom: 0">
     <h2>Нужен расчёт для вашего объекта?</h2>
     <p style="margin: 0 0 12px">Оставьте параметры задачи и контакты, чтобы согласовать возможность расчёта для вашего объекта.</p>

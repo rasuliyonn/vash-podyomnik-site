@@ -10,6 +10,7 @@ require_once __DIR__ . '/../lib/content.php';
 require_once __DIR__ . '/../lib/equipment.php';
 require_once __DIR__ . '/../lib/db.php';
 require_once __DIR__ . '/../lib/blog.php';
+require_once __DIR__ . '/../lib/works_images.php';
 
 $c = site_content();
 $works = works_list();
@@ -39,7 +40,7 @@ page_start(
         <a class="primary-button" href="/raschet"><?= e($c['hero']['ctaPrimary']) ?><span aria-hidden="true">→</span></a>
         <a class="text-link" href="/oborudovanie"><?= e($c['hero']['ctaSecondary']) ?><span aria-hidden="true">↓</span></a>
       </div>
-      <div class="hero-metrics" aria-label="Ключевые преимущества">
+      <div class="hero-metrics" role="group" aria-label="Ключевые преимущества">
         <?php foreach ($c['hero']['metrics'] as $m): ?>
         <div>
           <strong><?= e($m['value']) ?></strong>
@@ -166,7 +167,7 @@ page_start(
       <div class="works-strip" data-gallery-strip>
         <?php foreach ($works as $i => $work): ?>
         <button class="works-card" type="button" data-lightbox-index="<?= $i ?>" aria-label="Наша работа">
-          <img src="<?= e($work['url']) ?>" alt="Выполненный объект<?= $work['caption'] !== '' ? ' — ' . e($work['caption']) : '' ?>" loading="lazy" draggable="false">
+          <?= works_picture($work['url'], 'Выполненный объект' . ($work['caption'] !== '' ? ' — ' . $work['caption'] : ''), '(max-width: 700px) 60vw, 280px') ?>
         </button>
         <?php endforeach; ?>
       </div>
@@ -194,6 +195,21 @@ page_start(
     </div>
   </section>
 
+  <section class="section reviews" id="reviews">
+    <div class="section-heading compact">
+      <div>
+        <p>НЕЗАВИСИМЫЕ ПЛОЩАДКИ</p>
+        <h2>Отзывы <em>о компании</em></h2>
+      </div>
+    </div>
+    <p class="blog-lead" style="font-size: 16px; max-width: 760px">Полные тексты отзывов о производстве и оборудовании «Ваш Подъёмник» публикуются на Яндекс.Картах и в 2ГИС — там отзывы проходят модерацию площадок, их можно прочитать и при необходимости задать вопрос компании. Переходите по ссылкам, чтобы посмотреть адрес производства и оставить свой отзыв после заказа.</p>
+    <?php $mapLinks = company_map_links(); if ($mapLinks !== []): ?>
+    <div class="section-more-links">
+      <?php foreach ($mapLinks as $mapLink): ?><a class="text-link" href="<?= e($mapLink['href']) ?>" rel="noopener noreferrer">Отзывы в <?= e($mapLink['label']) === 'Яндекс.Карты' ? 'Яндекс.Картах' : e($mapLink['label']) ?><span aria-hidden="true"> ↗</span></a><?php endforeach; ?>
+    </div>
+    <?php endif; ?>
+  </section>
+
   <?php require __DIR__ . '/partials/calculator.php'; ?>
 
   <section class="faq-section">
@@ -204,11 +220,13 @@ page_start(
     <div class="faq-list" data-faq>
       <?php foreach ($c['faq']['items'] as $i => $item): ?>
       <article<?= $i === 0 ? ' class="open"' : '' ?>>
+        <h3 class="faq-q-title">
         <button type="button" aria-expanded="<?= $i === 0 ? 'true' : 'false' ?>">
           <span aria-hidden="true"><?= str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT) ?></span>
           <b><?= e($item['q']) ?></b>
           <i aria-hidden="true"><?= $i === 0 ? '−' : '+' ?></i>
         </button>
+        </h3>
         <div class="faq-answer"><p><?= e($item['a']) ?></p></div>
       </article>
       <?php endforeach; ?>

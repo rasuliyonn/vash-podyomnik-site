@@ -45,21 +45,23 @@ $cc = site_content()['calculator'];
         <input type="number" name="height" placeholder="Высота, мм" min="0" inputmode="numeric">
       </label>
       <label>
-        <span>04 · ГАБАРИТЫ ПЛАТФОРМЫ</span>
-        <div class="platform-inputs">
-          <input type="number" name="platformWidth" placeholder="Ширина, мм" min="0" inputmode="numeric" aria-label="Ширина платформы, мм">
-          <input type="number" name="platformDepth" placeholder="Глубина, мм" min="0" inputmode="numeric" aria-label="Глубина платформы, мм">
-        </div>
+        <span>04 · ШИРИНА ПЛАТФОРМЫ</span>
+        <input type="number" name="platformWidth" placeholder="Ширина, мм" min="0" inputmode="numeric">
       </label>
     </div>
 
     <label>
-      <span>05 · ГОРОД ИЛИ ОБЪЕКТ</span>
+      <span>05 · ГЛУБИНА ПЛАТФОРМЫ</span>
+      <input type="number" name="platformDepth" placeholder="Глубина, мм" min="0" inputmode="numeric">
+    </label>
+
+    <label>
+      <span>06 · ГОРОД ИЛИ ОБЪЕКТ</span>
       <input type="text" name="city" placeholder="Например: склад, Краснодар" autocomplete="address-level2">
     </label>
 
     <label>
-      <span>06 · КОЛИЧЕСТВО ОСТАНОВОК</span>
+      <span>07 · КОЛИЧЕСТВО ОСТАНОВОК</span>
       <select name="stops">
         <?php foreach ($cc['stops'] as $s): ?><option><?= e($s) ?></option><?php endforeach; ?>
       </select>
@@ -67,17 +69,17 @@ $cc = site_content()['calculator'];
 
     <div class="form-row">
       <label>
-        <span>07 · ВАШЕ ИМЯ</span>
+        <span>08 · ВАШЕ ИМЯ</span>
         <input type="text" name="name" placeholder="Например: Иван" autocomplete="name">
       </label>
       <label>
-        <span>08 · ТЕЛЕФОН *</span>
+        <span>09 · ТЕЛЕФОН *</span>
         <input type="tel" name="phone" placeholder="+7 ___ ___-__-__" autocomplete="tel" required>
       </label>
     </div>
 
     <label>
-      <span>09 · EMAIL (ОПЦИОНАЛЬНО)</span>
+      <span>10 · EMAIL (ОПЦИОНАЛЬНО)</span>
       <input type="email" name="email" placeholder="name@example.com" autocomplete="email">
     </label>
 

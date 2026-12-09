@@ -90,6 +90,8 @@ page_start(
     </div>
   </div>
 
+  <?= author_block_html(true) ?>
+
   <h2 class="page-title" style="font-size: 26px; margin-top: 54px">Как мы работаем</h2>
   <div class="timeline" style="margin-top: 22px">
     <?php foreach ($c['process']['steps'] as $step): ?>

@@ -39,6 +39,13 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
         }
         if (!isset($kinds[$kind])) {
             $kind = 'other';
+            $errors[] = 'Выберите, что именно вы хотите сделать.';
+        }
+        // Отдельное действие-подтверждение (152-ФЗ): обращение принимается
+        // только с отмеченным пустым чекбоксом согласия на обработку
+        // указанных в форме данных для рассмотрения обращения.
+        if (($_POST['confirm'] ?? '') !== '1') {
+            $errors[] = 'Отметьте чекбокс подтверждения согласия на обработку указанных данных.';
         }
         if (mb_strlen($message) > 2000) {
             $errors[] = 'Текст обращения не должен превышать 2000 символов.';
@@ -120,21 +127,27 @@ page_start(
         <label class="legal-form-field">
           <span>Что хотите сделать *</span>
           <select name="kind" required>
+            <option value="" disabled<?= !isset($_POST['kind']) ? ' selected' : '' ?>>Выберите действие</option>
             <?php foreach ($kinds as $key => $label): ?>
-              <option value="<?= e($key) ?>"><?= e($label) ?></option>
+              <option value="<?= e($key) ?>"<?= (($_POST['kind'] ?? '') === $key) ? ' selected' : '' ?>><?= e($label) ?></option>
             <?php endforeach; ?>
           </select>
         </label>
 
         <label class="legal-form-field">
           <span>Телефон или email для ответа *</span>
-          <input type="text" name="contact" required maxlength="200" autocomplete="email" placeholder="+7 ___ ___-__-__ или name@example.com">
+          <input type="text" name="contact" required maxlength="200" autocomplete="email" placeholder="+7 ___ ___-__-__ или name@example.com" value="<?= e((string) ($_POST['contact'] ?? '')) ?>">
           <small>Укажите тот же контакт, который использовали при заявке, — так мы быстрее найдём ваши данные.</small>
         </label>
 
         <label class="legal-form-field">
           <span>Сообщение (необязательно)</span>
-          <textarea name="message" rows="4" maxlength="2000" placeholder="Опишите требование, укажите номер заявки или договора"></textarea>
+          <textarea name="message" rows="4" maxlength="2000" placeholder="Опишите требование, укажите номер заявки или договора"><?= e((string) ($_POST['message'] ?? '')) ?></textarea>
+        </label>
+
+        <label class="consent-label">
+          <input type="checkbox" name="confirm" value="1" required>
+          <span>Даю согласие на обработку указанных в форме персональных данных (телефон или email и текст обращения) для рассмотрения обращения на условиях <a href="/consent" target="_blank" rel="noopener">Согласия на обработку персональных данных</a> и <a href="/privacy" target="_blank" rel="noopener">Политики обработки персональных данных</a>. Подтверждаю, что контакт принадлежит мне. Согласие можно отозвать в любое время.</span>
         </label>
 
         <div class="legal-form-hp" aria-hidden="true">
@@ -143,7 +156,7 @@ page_start(
           </label>
         </div>
 
-        <p class="legal-form-note">Обращение и контакт для ответа обрабатываются на основании ст. 20, 21 Федерального закона № 152-ФЗ — для рассмотрения обращения; отдельное согласие на это не требуется. Данные хранятся не дольше 3 лет с момента рассмотрения. <a href="/privacy">Подробнее</a>.</p>
+        <p class="legal-form-note">Отметьте чекбокс выше: обращение будет принято только после этого отдельного действия. Само обращение также рассматривается в порядке ст. 20, 21 Федерального закона № 152-ФЗ. Данные хранятся не дольше 3 лет с момента рассмотрения. <a href="/privacy">Подробнее</a>.</p>
 
         <button class="primary-button form-button" type="submit">Отправить обращение<span aria-hidden="true">→</span></button>
       </form>

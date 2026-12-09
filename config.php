@@ -18,7 +18,7 @@ declare(strict_types=1);
 
 define('SITE_URL', rtrim(getenv('SITE_URL') ?: 'https://vashpodemnik61.ru', '/'));
 define('SITE_NAME', 'Ваш Подъёмник');
-define('SITE_BUILD_DATE', '2026-12-07');
+define('SITE_BUILD_DATE', '2026-12-09');
 
 define('CONTACT_EMAIL', getenv('CONTACT_EMAIL') ?: 'info@vashpodemnik61.ru');
 define('CONTACT_PHONE', getenv('CONTACT_PHONE') ?: '+7 (952) 603-57-85'); // реальный номер компании;
@@ -26,10 +26,13 @@ define('CONTACT_PHONE', getenv('CONTACT_PHONE') ?: '+7 (952) 603-57-85'); // р�
 define('CONTACT_HOURS', getenv('CONTACT_HOURS') ?: 'Пн–Пт 09:00–18:00, Сб 10:00–15:00');
                                                           // Схема (openingHours) строится автоматически, см. lib/seo.php::opening_hours_schema()
 
-// Автор материалов (E-E-A-T). Не выдумывайте имя: оставьте коллективный отдел,
-// пока не сможете указать реального инженера. Задаётся через SetEnv CONTENT_AUTHOR_NAME.
-define('CONTENT_AUTHOR_NAME', getenv('CONTENT_AUTHOR_NAME') ?: 'Инженерный отдел «Ваш Подъёмник»');
-define('CONTENT_AUTHOR_ROLE', getenv('CONTENT_AUTHOR_ROLE') ?: 'Проектирование, производство и монтаж грузовых подъёмников');
+// Автор материалов (E-E-A-T): руководитель производства, ИП Терзиев Юрий
+// Георгиевич (полное наименование и ОГРНИП — из ЕГРИП, см. ниже; основной вид
+// деятельности по ЕГРИП — производство подъёмно-транспортного оборудования).
+// Имя реального ответственного за производство, а не выдуманный автор.
+// Задаётся через SetEnv CONTENT_AUTHOR_NAME.
+define('CONTENT_AUTHOR_NAME', getenv('CONTENT_AUTHOR_NAME') ?: 'Терзиев Юрий Георгиевич');
+define('CONTENT_AUTHOR_ROLE', getenv('CONTENT_AUTHOR_ROLE') ?: 'Руководитель производства грузовых подъёмников, индивидуальный предприниматель');
 // Отдельный адрес для обращений по персональным данным (если не задан — CONTACT_EMAIL)
 define('PRIVACY_EMAIL', getenv('PRIVACY_EMAIL') ?: CONTACT_EMAIL);
 // ФИО лица, ответственного за организацию обработки ПД. Публикуется, только если задано.
@@ -48,7 +51,9 @@ define('COMPANY_NAME', getenv('COMPANY_NAME') ?: '«Ваш Подъёмник»'
 // Пример корректного значения: 'Индивидуальный предприниматель Иванов Иван Иванович'
 define('COMPANY_LEGAL_NAME', getenv('COMPANY_LEGAL_NAME') ?: 'Индивидуальный предприниматель Терзиев Юрий Георгиевич');
 // Для ИП: ИНН — 12 цифр, ОГРНИП — 15 цифр. Значения проверяются по контрольным суммам.
-define('COMPANY_INN', getenv('COMPANY_INN') ?: '');
+// ИНН из публичной выписки ЕГРИП (агрегаторы РБК Компании и ЗаЧестныйБизнес,
+// сверка по ОГРНИП 325619600043065 и ФИО, контрольная сумма валидна, 09.12.2026).
+define('COMPANY_INN', getenv('COMPANY_INN') ?: '616121120539');
 define('COMPANY_OGRNIP', getenv('COMPANY_OGRNIP') ?: '325619600043065');
 // Место нахождения (город/адрес из ЕГРИП). Полный адрес желательно указать полностью.
 define('COMPANY_ADDRESS', getenv('COMPANY_ADDRESS') ?: 'г. Ростов-на-Дону, ул. Королёва, д. 1А, корп. 8');
@@ -62,10 +67,20 @@ define('COMPANY_GEO_LAT', getenv('COMPANY_GEO_LAT') ?: '');
 define('COMPANY_GEO_LON', getenv('COMPANY_GEO_LON') ?: '');
 
 // Профили компании на картах/справочниках (для sameAs и ссылок в футере).
-// Только РЕАЛЬНЫЕ URL созданных профилей — выдуманные ссылки хуже, чем их отсутствие.
+// Только РЕАЛЬНЫЕ URL созданных и подтверждённых карточек — выдуманные ссылки
+// хуже, чем их отсутствие. Когда владелец создаст карточки в Яндекс Бизнесе и
+// 2ГИС, сюда вписываются прямые URL профилей (или SetEnv), и сайт сам подставит
+// их в футер, блок отзывов и sameAs в schema.org.
 define('PROFILE_2GIS_URL', getenv('PROFILE_2GIS_URL') ?: '');
 define('PROFILE_YANDEX_MAPS_URL', getenv('PROFILE_YANDEX_MAPS_URL') ?: '');
 define('PROFILE_GOOGLE_BUSINESS_URL', getenv('PROFILE_GOOGLE_BUSINESS_URL') ?: '');
+
+// Поисковые ссылки на карты по названию и адресу компании. Используются как
+// запасной вариант, пока прямые URL профилей (выше) не заданы: ведут на
+// результаты поиска по компании, а не на выдуманную карточку с чужим ID.
+define('MAPS_SEARCH_YANDEX_URL', 'https://yandex.ru/maps/?text=%D0%92%D0%B0%D1%88%20%D0%9F%D0%BE%D0%B4%D1%8A%D1%91%D0%BC%D0%BD%D0%B8%D0%BA%2C%20%D0%A0%D0%BE%D1%81%D1%82%D0%BE%D0%B2-%D0%BD%D0%B0-%D0%94%D0%BE%D0%BD%D1%83');
+define('MAPS_SEARCH_2GIS_URL', 'https://2gis.ru/rostov/search/%D0%92%D0%B0%D1%88%20%D0%9F%D0%BE%D0%B4%D1%8A%D1%91%D0%BC%D0%BD%D0%B8%D0%BA');
+define('MAPS_SEARCH_GOOGLE_URL', 'https://www.google.com/maps/search/?api=1&query=%D0%92%D0%B0%D1%88+%D0%9F%D0%BE%D0%B4%D1%8A%D1%91%D0%BC%D0%BD%D0%B8%D0%BA+%D0%A0%D0%BE%D1%81%D1%82%D0%BE%D0%B2-%D0%BD%D0%B0-%D0%94%D0%BE%D0%BD%D1%83');
 
 // Хостинг-провайдер (обработчик ПД по поручению оператора). Серверы должны быть в РФ.
 define('HOSTING_PROVIDER', getenv('HOSTING_PROVIDER') ?: 'хостинг-провайдер, серверы которого расположены на территории Российской Федерации');

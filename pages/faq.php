@@ -40,10 +40,12 @@ page_start(
     <div class="faq-list" data-faq>
       <?php foreach ($group['items'] as $i => $item): ?>
       <article<?= $i === 0 ? ' class="open"' : '' ?>>
+        <h3 class="faq-q-title">
         <button type="button" aria-expanded="<?= $i === 0 ? 'true' : 'false' ?>">
           <b><?= e($item['q']) ?></b>
           <i aria-hidden="true"><?= $i === 0 ? '−' : '+' ?></i>
         </button>
+        </h3>
         <div class="faq-answer"><p><?= e($item['a']) ?></p></div>
       </article>
       <?php endforeach; ?>

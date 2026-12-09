@@ -212,7 +212,7 @@
   function show(index) {
     current = (index + cards.length) % cards.length;
     var cardImg = cards[current].querySelector('img');
-    img.src = cardImg ? cardImg.getAttribute('src') : '';
+    img.src = cardImg ? (cardImg.dataset.full || cardImg.currentSrc || cardImg.getAttribute('src') || '') : '';
     img.alt = cardImg ? cardImg.getAttribute('alt') : '';
     counter.textContent = (current + 1) + ' / ' + cards.length;
     overlay.hidden = false;
@@ -271,7 +271,7 @@
   function show(index) {
     current = (index + cards.length) % cards.length;
     var cardImg = cards[current].querySelector('img');
-    img.src = cardImg ? cardImg.getAttribute('src') : '';
+    img.src = cardImg ? (cardImg.dataset.full || cardImg.currentSrc || cardImg.getAttribute('src') || '') : '';
     img.alt = cardImg ? cardImg.getAttribute('alt') : '';
     counter.textContent = (current + 1) + ' / ' + cards.length;
     overlay.hidden = false;
@@ -302,7 +302,7 @@
 (function () {
   document.querySelectorAll('[data-faq]').forEach(function (list) {
     list.addEventListener('click', function (e) {
-      var button = e.target.closest('article > button');
+      var button = e.target.closest('article button');
       if (!button) return;
       var article = button.closest('article');
       var isOpen = article.classList.toggle('open');

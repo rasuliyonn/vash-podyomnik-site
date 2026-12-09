@@ -50,7 +50,7 @@ page_start(
   </section>
 
   <?php if (!empty($data['images'])): ?>
-  <section class="eq-section">
+  <div class="eq-section">
     <div class="eq-section-label"><span>/ ГАЛЕРЕЯ</span></div>
     <div class="gallery-grid">
       <?php foreach ($data['images'] as $img): ?>
@@ -59,10 +59,10 @@ page_start(
       </a>
       <?php endforeach; ?>
     </div>
-  </section>
+  </div>
   <?php endif; ?>
 
-  <section class="eq-section eq-two-col">
+  <div class="eq-section eq-two-col">
     <div>
       <div class="eq-section-label"><span>/ ОСОБЕННОСТИ</span></div>
       <ul class="eq-list">
@@ -79,9 +79,9 @@ page_start(
         <?php endforeach; ?>
       </ul>
     </div>
-  </section>
+  </div>
 
-  <section class="eq-section">
+  <div class="eq-section">
     <div class="eq-section-label"><span>/ ТЕХНИЧЕСКИЕ ХАРАКТЕРИСТИКИ</span></div>
     <table class="eq-specs-table">
       <tbody>
@@ -91,9 +91,9 @@ page_start(
       </tbody>
     </table>
     <p class="eq-specs-note">Параметры и возможность применения уточняются для конкретной модели и объекта.</p>
-  </section>
+  </div>
 
-  <section class="eq-section">
+  <div class="eq-section">
     <div class="eq-section-label"><span>/ СФЕРЫ ПРИМЕНЕНИЯ</span></div>
     <div class="eq-applications">
       <?php foreach ($data['applications'] as $i => $app): ?>
@@ -102,10 +102,10 @@ page_start(
       </div>
       <?php endforeach; ?>
     </div>
-  </section>
+  </div>
 
   <?php if (!empty($data['videoUrl'])): ?>
-  <section class="eq-section">
+  <div class="eq-section">
     <div class="eq-section-label"><span>/ ВИДЕО</span></div>
     <div class="eq-video-wrap">
       <button type="button" class="eq-video-facade" data-video-load data-video-src="<?= e($data['videoUrl']) ?>" data-video-title="Видео: <?= e($title) ?>">
@@ -115,11 +115,11 @@ page_start(
       <p class="eq-video-note">Видео размещено на внешнем сервисе (YouTube или Vimeo) и загружается только после нажатия. При просмотре внешний сервис может получать данные о вашем устройстве и устанавливать свои cookie — <a href="/cookies">подробнее</a>.</p>
       <noscript><p><a href="<?= e($data['videoUrl']) ?>" target="_blank" rel="noopener noreferrer">Открыть видео в новой вкладке</a></p></noscript>
     </div>
-  </section>
+  </div>
   <?php endif; ?>
 
   <?php if (!empty($data['documents'])): ?>
-  <section class="eq-section">
+  <div class="eq-section">
     <div class="eq-section-label"><span>/ ДОКУМЕНТЫ</span></div>
     <div class="eq-documents">
       <?php
@@ -147,10 +147,10 @@ page_start(
       </a>
       <?php endforeach; ?>
     </div>
-  </section>
+  </div>
   <?php endif; ?>
 
-  <section class="eq-section">
+  <div class="eq-section">
     <div class="eq-section-label"><span>/ ПОЛЕЗНО ЗНАТЬ</span></div>
     <p class="eq-specs-note" style="margin-top: 0">Читайте в блоге:
       <a href="/blog/kak-vybrat-gruzovoj-podemnik">Как выбрать грузовой подъёмник</a> ·
@@ -160,7 +160,7 @@ page_start(
       <a href="/montazh-gruzovogo-podemnika">Монтаж под ключ</a> ·
       <a href="/voprosy">Все вопросы и ответы</a>
     </p>
-  </section>
+  </div>
 
   <section class="eq-cta">
     <div>

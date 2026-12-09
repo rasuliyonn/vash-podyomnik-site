@@ -27,7 +27,7 @@ page_start(
       <a href="/">Главная</a><span aria-hidden="true">›</span><span aria-current="page">Контакты</span>
     </nav>
 
-    <h1><em>Контакты</em></h1>
+    <h1>Контакты <em>«Ваш Подъёмник»</em></h1>
     <p class="blog-lead">Оставьте заявку и укажите известные параметры объекта. Детали и возможность подготовки расчёта уточняются отдельно. Производство находится в Ростове-на-Дону; отправка по России или поставка с монтажом под ключ согласуются для заказа.</p>
 
     <div class="contact-rows">
@@ -61,6 +61,12 @@ page_start(
         <small>Реквизиты</small>
         <span><?= company_requisites_html(false) ?><br><a href="/requisites">Подробнее о продавце</a></span>
       </div>
+      <?php $mapLinks = company_map_links(); if ($mapLinks !== []): ?>
+      <div class="contact-row" id="reviews">
+        <small>Карты и отзывы</small>
+        <span>Компания на картах: <?php foreach ($mapLinks as $mi => $mapLink): ?><?= $mi > 0 ? ' · ' : '' ?><a href="<?= e($mapLink['href']) ?>" rel="noopener noreferrer"><?= e($mapLink['label']) ?></a><?php endforeach; ?> — там адрес производства и отзывы клиентов о компании.</span>
+      </div>
+      <?php endif; ?>
     </div>
 
     <?php if (CONTACT_PHONE === ''): ?>

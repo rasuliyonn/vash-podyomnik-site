@@ -35,6 +35,11 @@ RewriteRule ^ https://vashpodemnik61.ru%{REQUEST_URI} [R=301,L]
 # на части shared-хостингов mod_headers недоступен, а дублирование заголовков
 # (PHP + .htaccess) недопустимо. Статика получает HSTS из ответа HTML-страницы.
 
+# ── MIME для AVIF ─────────────────────────────────────────────────────────
+<IfModule mod_mime.c>
+  AddType image/avif .avif
+</IfModule>
+
 # ── Кеширование статики ───────────────────────────────────────────────────
 <IfModule mod_expires.c>
   ExpiresActive On
@@ -42,6 +47,7 @@ RewriteRule ^ https://vashpodemnik61.ru%{REQUEST_URI} [R=301,L]
   ExpiresByType image/png "access plus 30 days"
   ExpiresByType image/svg+xml "access plus 30 days"
   ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/avif "access plus 30 days"
   ExpiresByType text/css "access plus 7 days"
   ExpiresByType application/javascript "access plus 7 days"
   ExpiresByType application/rss+xml "access plus 1 hour"
