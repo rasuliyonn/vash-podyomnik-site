@@ -76,7 +76,7 @@ page_start(
       <div class="reviews-list">
         <?php foreach (company_reviews() as $review): ?>
         <figure class="review-card">
-          <?php if (!empty($review['score'])): ?><p class="review-stars" aria-label="Оценка автора: <?= (int) $review['score'] ?> из 5"><?= str_repeat('★', (int) $review['score']) ?><?= str_repeat('☆', 5 - (int) $review['score']) ?></p><?php endif; ?>
+          <?php if (!empty($review['score'])): ?><p class="review-stars"><span aria-hidden="true"><?= str_repeat('★', (int) $review['score']) ?><?= str_repeat('☆', 5 - (int) $review['score']) ?></span><span class="visually-hidden">Оценка автора: <?= (int) $review['score'] ?> из 5</span></p><?php endif; ?>
           <blockquote>«<?= e($review['text']) ?>»</blockquote>
           <figcaption><b><?= e($review['author']) ?></b> · <?= e($review['date']) ?> · отзыв на Авито</figcaption>
         </figure>
