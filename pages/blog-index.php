@@ -125,7 +125,7 @@ page_start(
     <ol class="blog-pagination-pages">
       <?php for ($p = 1; $p <= $totalPages; $p++): ?>
       <?php if ($p === $pageNum): ?>
-      <li><span aria-current="page" aria-label="Страница <?= $p ?> (текущая)"><?= $p ?></span></li>
+      <li><span aria-current="page"><?= $p ?><span class="visually-hidden"> (текущая страница)</span></span></li>
       <?php else: ?>
       <li><a href="<?= $p === 1 ? '/blog' : '/blog?page=' . $p ?>" aria-label="Страница <?= $p ?> блога"><?= $p ?></a></li>
       <?php endif; ?>

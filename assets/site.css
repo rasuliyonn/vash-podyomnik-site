@@ -3738,6 +3738,15 @@ a.equipment-card:hover .card-top span:last-child {
   margin: 16px 0 6px;
 }
 .article-faq p { margin: 0 0 10px; color: var(--soft); }
+/* CTA-блок внутри статей: в файлах статей (205 шт.) инлайн-стилем задан
+   светлый фон #f8fafc, из-за которого светлый текст тёмной темы не читается
+   (белое на белом). Перебиваем инлайн-фон тёмной панелью темы. */
+.article-cta {
+  background: var(--panel) !important;
+  border-color: var(--line) !important;
+}
+.article-cta h2 { color: var(--white); }
+.article-cta p { color: var(--soft); }
 .related-articles {
   border-top: 1px solid var(--line);
   margin-top: 36px;
