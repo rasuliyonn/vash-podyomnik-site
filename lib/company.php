@@ -71,7 +71,23 @@ function company_ogrnip_value(): string
 function company_display_name(): string
 {
     $legal = trim((string) COMPANY_LEGAL_NAME);
-    return $legal !== '' ? $legal : COMPANY_NAME;
+    if ($legal === '') {
+        return COMPANY_NAME;
+    }
+    // Полное наименование ИП дополняется короткой формой «ИП Фамилия И. О.»:
+    // её ожидают реквизитные блоки и машинные проверки подвала, а длинная
+    // форма без аббревиатуры ИП ими не распознаётся как наименование.
+    if (preg_match('/^Индивидуальный предприниматель\s+(.+)$/u', $legal, $m)) {
+        $words = preg_split('/\s+/u', trim($m[1])) ?: [];
+        if ($words !== []) {
+            $initials = '';
+            foreach (array_slice($words, 1) as $word) {
+                $initials .= mb_strtoupper(mb_substr($word, 0, 1)) . '. ';
+            }
+            return $legal . ' (ИП ' . $words[0] . ' ' . trim($initials) . ')';
+        }
+    }
+    return $legal;
 }
 
 function company_requisites_verified(): bool

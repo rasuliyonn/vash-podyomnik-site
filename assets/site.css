@@ -4627,6 +4627,34 @@ main, .section { overflow-x: hidden; }
   gap: 12px;
   margin-top: 18px;
 }
+/* Карточки опубликованных отзывов (тексты с Авито, lib/reviews.php) */
+.reviews-list {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  margin-top: 22px;
+}
+.review-card {
+  border: 1px solid var(--line, #2a3836);
+  margin: 0;
+  padding: 18px 20px;
+}
+.review-stars {
+  color: var(--red, #d3191d);
+  font-size: 15px;
+  letter-spacing: 2px;
+  margin: 0 0 8px;
+}
+.review-card blockquote {
+  font-size: 15px;
+  line-height: 1.55;
+  margin: 0;
+}
+.review-card figcaption {
+  color: var(--muted, #8b9491);
+  font-size: 13px;
+  margin-top: 12px;
+}
 
 /* ── Picture внутри карточек работ: занимает всю карточку ── */
 .works-card picture,

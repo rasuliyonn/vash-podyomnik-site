@@ -6,6 +6,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../lib/render.php';
+require_once __DIR__ . '/../lib/reviews.php';
 
 $jsonld = [
     breadcrumb_jsonld([
@@ -71,10 +72,22 @@ page_start(
     <?php $mapLinks = company_map_links(); if ($mapLinks !== []): ?>
     <section class="reviews-block" id="reviews" aria-labelledby="reviewsTitle">
       <h2 id="reviewsTitle">Отзывы о компании</h2>
-      <p>Отзывы о работе «Ваш Подъёмник» клиенты оставляют на карточках компании на Яндекс.Картах и в 2ГИС — там же адрес производства. Если вы уже заказывали у нас подъёмник, будем признательны за отзыв о производстве, сроках и монтаже: он помогает другим заказчикам выбрать подрядчика.</p>
+      <p>На Авито у продавца «ВашПодъемник61» — рейтинг 5,0 из 5 по 23 отзывам. Ниже — отзывы о производстве, установке и консультациях по подъёмникам с этой страницы; тексты приведены без изменений, как опубликованы на Авито. Отзывы также можно оставить на карточках компании на Яндекс.Картах и в 2ГИС — там же адрес производства. Если вы уже заказывали у нас подъёмник, будем признательны за отзыв: он помогает другим заказчикам выбрать подрядчика.</p>
+      <div class="reviews-list">
+        <?php foreach (company_reviews() as $review): ?>
+        <figure class="review-card">
+          <?php if (!empty($review['score'])): ?><p class="review-stars" aria-label="Оценка автора: <?= (int) $review['score'] ?> из 5"><?= str_repeat('★', (int) $review['score']) ?><?= str_repeat('☆', 5 - (int) $review['score']) ?></p><?php endif; ?>
+          <blockquote>«<?= e($review['text']) ?>»</blockquote>
+          <figcaption><b><?= e($review['author']) ?></b> · <?= e($review['date']) ?> · отзыв на Авито</figcaption>
+        </figure>
+        <?php endforeach; ?>
+      </div>
       <div class="reviews-block-actions">
-        <?php foreach ($mapLinks as $mi => $mapLink): ?>
-        <a class="primary-button<?= $mi === 0 ? '' : ' dark' ?>" href="<?= e($mapLink['href']) ?>" rel="noopener noreferrer">Отзывы на <?= e($mapLink['label']) ?><span aria-hidden="true"> ↗</span></a>
+        <?php $avitoUrl = avito_profile_url(); if ($avitoUrl !== ''): ?>
+        <a class="primary-button" href="<?= e($avitoUrl) ?>" rel="noopener noreferrer">Все отзывы на Авито<span aria-hidden="true"> ↗</span></a>
+        <?php endif; ?>
+        <?php foreach ($mapLinks as $mapLink): ?>
+        <a class="primary-button dark" href="<?= e($mapLink['href']) ?>" rel="noopener noreferrer">Отзывы на <?= e($mapLink['label']) ?><span aria-hidden="true"> ↗</span></a>
         <?php endforeach; ?>
       </div>
     </section>

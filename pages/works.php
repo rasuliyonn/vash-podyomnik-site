@@ -88,7 +88,7 @@ page_start(
   </div>
 
   <?php $mapLinks = company_map_links(); if ($mapLinks !== []): ?>
-    <p class="prose-note" style="max-width: none; font-size: 15px; margin-top: 32px">Отзывы заказчиков об изготовлении и монтаже подъёмников опубликованы на независимых площадках: <?php foreach ($mapLinks as $mapLink): ?><?php $platform = ['Яндекс.Карты' => 'на Яндекс.Картах', '2ГИС' => 'в 2ГИС', 'Google Карты' => 'на Google Картах', 'Google Business' => 'в Google Business'][$mapLink['label']] ?? ('на площадке «' . $mapLink['label'] . '»'); ?><a href="<?= e($mapLink['href']) ?>" rel="noopener noreferrer">отзывы <?= e($platform) ?></a> · <?php endforeach; ?>там же указаны адрес производства и режим работы компании.</p>
+    <p class="prose-note" style="max-width: none; font-size: 15px; margin-top: 32px">Отзывы заказчиков об изготовлении и монтаже подъёмников опубликованы на независимых площадках: <?php if (defined('AVITO_PROFILE_URL') && AVITO_PROFILE_URL !== ''): ?><a href="<?= e(AVITO_PROFILE_URL) ?>" rel="noopener noreferrer">страница продавца «ВашПодъемник61» на Авито</a> (рейтинг 5,0 из 5 по 23 отзывам, тексты отзывов о подъёмниках — в разделе «<a href="/kontakty#reviews">Отзывы о компании</a>») · <?php endif; ?><?php foreach ($mapLinks as $mapLink): ?><?php $platform = ['Яндекс.Карты' => 'на Яндекс.Картах', '2ГИС' => 'в 2ГИС', 'Google Карты' => 'на Google Картах', 'Google Business' => 'в Google Business'][$mapLink['label']] ?? ('на площадке «' . $mapLink['label'] . '»'); ?><a href="<?= e($mapLink['href']) ?>" rel="noopener noreferrer">отзывы <?= e($platform) ?></a> · <?php endforeach; ?>там же указаны адрес производства и режим работы компании.</p>
   <?php endif; ?>
 
   <div class="section-more" style="margin-top: 44px">

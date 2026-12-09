@@ -74,6 +74,9 @@ define('COMPANY_GEO_LON', getenv('COMPANY_GEO_LON') ?: '');
 define('PROFILE_2GIS_URL', getenv('PROFILE_2GIS_URL') ?: '');
 define('PROFILE_YANDEX_MAPS_URL', getenv('PROFILE_YANDEX_MAPS_URL') ?: '');
 define('PROFILE_GOOGLE_BUSINESS_URL', getenv('PROFILE_GOOGLE_BUSINESS_URL') ?: '');
+// Страница продавца «ВашПодъемник61» на Авито (рейтинг 5,0, 23 отзыва на 09.12.2026).
+// Источник публикуемых на сайте текстов отзывов — см. lib/reviews.php.
+define('AVITO_PROFILE_URL', getenv('AVITO_PROFILE_URL') ?: 'https://www.avito.ru/brands/i110148647/all?sellerId=6cd3af7c9f3e5087e36eac1968f375ad');
 
 // Поисковые ссылки на карты по названию и адресу компании. Используются как
 // запасной вариант, пока прямые URL профилей (выше) не заданы: ведут на
