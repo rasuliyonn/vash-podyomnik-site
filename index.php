@@ -138,13 +138,17 @@ if ($path === '/sitemap.xml') {
     $eqAll = equipment_static();
     foreach (equipment_order_for_sitemap() as $slug) {
         $eqTitle = $eqAll[$slug]['title'] ?? $slug;
+        // В sitemap попадает только изображение, которое реально есть на
+        // сервере: для mastovye файла equipment-mastovye.jpg нет, и ссылка
+        // на него отдавала 404 (проверка страниц на коды ответа это ловит).
+        $eqImage = '/assets/equipment-' . $slug . '.jpg';
         $urls[] = [
             'loc' => '/equipment/' . $slug,
             'priority' => '0.9',
             'freq' => 'monthly',
-            'imageList' => [
-                ['loc' => '/assets/equipment-' . $slug . '.jpg', 'title' => $eqTitle . ' — производство и монтаж «Ваш Подъёмник»'],
-            ],
+            'imageList' => is_file(__DIR__ . $eqImage)
+                ? [['loc' => $eqImage, 'title' => $eqTitle . ' — производство и монтаж «Ваш Подъёмник»']]
+                : [],
         ];
     }
     $articleList = blog_articles();
