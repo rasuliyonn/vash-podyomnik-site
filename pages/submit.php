@@ -46,6 +46,17 @@ if (preg_match('/^\d+(?:[.,]\d+)?$/u', $capacity)) {
 }
 $height = trim((string) ($input['height'] ?? ''));
 $platformSize = trim((string) ($input['platformSize'] ?? $input['platform_size'] ?? ''));
+// Без JS форма присылает ширину и глубину отдельными полями — собираем как в app.js.
+if ($platformSize === '') {
+    $platformParts = [];
+    foreach (['platformWidth', 'platformDepth'] as $platformField) {
+        $platformValue = trim((string) ($input[$platformField] ?? ''));
+        if ($platformValue !== '') {
+            $platformParts[] = $platformValue . ' мм';
+        }
+    }
+    $platformSize = implode(' × ', $platformParts);
+}
 $city = trim((string) ($input['city'] ?? ''));
 $stops = trim((string) ($input['stops'] ?? ''));
 $form = trim((string) ($input['form'] ?? 'calculator'));
@@ -134,6 +145,9 @@ try {
         'ipTruncated' => ip_truncated(),
         'sourcePage' => $page !== '' ? $page : '/raschet',
     ]);
+
+    // Срок хранения: попутно удаляем заявки и журналы, вышедшие за сроки политики.
+    submissions_purge_expired();
 
     // Журнал согласий: хеш контактов, без открытых персональных данных.
     consent_event_add($subjectHash, 'data', true, CONSENT_VERSION, $form, $page !== '' ? $page : '/raschet');

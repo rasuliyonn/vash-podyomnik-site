@@ -64,6 +64,8 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
         if ($errors === []) {
             try {
                 $sentId = consent_request_add($contact, $kind, $message);
+                // Попутная чистка по срокам хранения (см. lib/db.php).
+                submissions_purge_expired();
                 // Уведомление оператору — необязательное: обращение уже сохранено в панели.
                 $subject = 'Обращение по персональным данным #' . $sentId;
                 $body = 'Категория: ' . $kinds[$kind] . "\n" . 'Контакт: ' . $contact . "\n" . 'Сообщение: ' . $message . "\n";

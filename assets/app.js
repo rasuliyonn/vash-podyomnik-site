@@ -112,6 +112,7 @@
       stops: val('stops'),
       form: 'calculator',
       page: window.location.pathname,
+      website: val('website'),
       consentData: !!(consentField && consentField.checked),
       consentNews: !!(newsField && newsField.checked)
     };

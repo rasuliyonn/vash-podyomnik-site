@@ -39,7 +39,10 @@ define('CONTENT_AUTHOR_ROLE', getenv('CONTENT_AUTHOR_ROLE') ?: 'Руководи
 // Отдельный адрес для обращений по персональным данным (если не задан — CONTACT_EMAIL)
 define('PRIVACY_EMAIL', getenv('PRIVACY_EMAIL') ?: CONTACT_EMAIL);
 // ФИО лица, ответственного за организацию обработки ПД. Публикуется, только если задано.
-define('PRIVACY_OFFICER', getenv('PRIVACY_OFFICER') ?: '');
+// Ответственный — сам ИП (он же оператор); назначение оформляется приказом,
+// шаблон — в docs/rkn-filing/. Если ответственным назначен другой человек,
+// задайте его ФИО через SetEnv PRIVACY_OFFICER.
+define('PRIVACY_OFFICER', getenv('PRIVACY_OFFICER') ?: 'Терзиев Юрий Георгиевич');
 // Номер записи в реестре операторов Роскомнадзора (если оператор зарегистрирован).
 define('RKN_REGISTRY_NUMBER', getenv('RKN_REGISTRY_NUMBER') ?: '');
 
@@ -89,7 +92,10 @@ define('MAPS_SEARCH_2GIS_URL', 'https://2gis.ru/rostov/search/%D0%92%D0%B0%D1%88
 define('MAPS_SEARCH_GOOGLE_URL', 'https://www.google.com/maps/search/?api=1&query=%D0%92%D0%B0%D1%88+%D0%9F%D0%BE%D0%B4%D1%8A%D1%91%D0%BC%D0%BD%D0%B8%D0%BA+%D0%A0%D0%BE%D1%81%D1%82%D0%BE%D0%B2-%D0%BD%D0%B0-%D0%94%D0%BE%D0%BD%D1%83');
 
 // Хостинг-провайдер (обработчик ПД по поручению оператора). Серверы должны быть в РФ.
-define('HOSTING_PROVIDER', getenv('HOSTING_PROVIDER') ?: 'хостинг-провайдер, серверы которого расположены на территории Российской Федерации');
+// Фактический хостинг сайта — REG.RU (подтверждено по DNS: server160.hosting.reg.ru,
+// г. Москва). Перед подачей уведомления сверьте полное юридическое наименование
+// и адрес ЦОД с договором в панели REG.RU (см. docs/rkn-filing/).
+define('HOSTING_PROVIDER', getenv('HOSTING_PROVIDER') ?: 'ООО «Рег.ру» (хостинг REG.RU), серверы которого расположены на территории Российской Федерации (г. Москва)');
 
 // Сроки хранения (месяцы). Заявки старше срока удаляются автоматически в админке.
 define('SUBMISSION_RETENTION_MONTHS', (int) (getenv('SUBMISSION_RETENTION_MONTHS') ?: 12));
