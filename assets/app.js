@@ -41,8 +41,15 @@
     return parts.join(' × ');
   }
 
+  function capacityText() {
+    var cap = val('capacity');
+    if (!cap) return 'уточнить по грузу';
+    if (/^\d+(?:[.,]\d+)?$/.test(cap)) return cap.replace(',', '.') + ' кг';
+    return cap;
+  }
+
   function buildRequestText() {
-    var parts = [val('liftType'), val('capacity')];
+    var parts = [val('liftType'), capacityText()];
     var height = val('height');
     if (height) parts.push('высота подъёма ' + height + ' мм');
     var platform = platformSize();

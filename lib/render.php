@@ -39,6 +39,16 @@ function tel_href(string $phone): string
     return 'tel:' . preg_replace('/[^+0-9]/', '', $phone);
 }
 
+/** Ссылки tel: по всем телефонам компании (contact_phones) через разделитель. */
+function contact_phone_links_html(string $sep = ', '): string
+{
+    $links = [];
+    foreach (contact_phones() as $phone) {
+        $links[] = '<a href="' . e(tel_href($phone)) . '">' . e($phone) . '</a>';
+    }
+    return implode($sep, $links);
+}
+
 /**
  * Ссылка на мессенджер MAX. Прямой ссылки «по номеру» у MAX нет, поэтому без
  * MAX_PROFILE_URL ведём на веб-версию мессенджера (там контакт ищется по номеру).
@@ -174,7 +184,7 @@ function render_header(string $canonicalPath = ''): void
     <?php endforeach; ?>
   </nav>
   <div class="header-actions">
-    <?php if (CONTACT_PHONE !== ''): ?><a class="header-phone" href="<?= e(tel_href(CONTACT_PHONE)) ?>"><?= e(CONTACT_PHONE) ?></a><?php endif; ?>
+    <?php $headerPhones = contact_phones(); if ($headerPhones !== []): ?><span class="header-phones"><?php foreach ($headerPhones as $headerPhone): ?><a class="header-phone" href="<?= e(tel_href($headerPhone)) ?>"><?= e($headerPhone) ?></a><?php endforeach; ?></span><?php endif; ?>
     <?php if ($here === '/raschet'): ?><span class="header-cta" aria-current="page"><span class="header-cta-label"><span class="header-cta-long">Получить </span>расчёт</span><span class="header-cta-arrow" aria-hidden="true">↗</span></span><?php else: ?><a class="header-cta" href="/raschet"><span class="header-cta-label"><span class="header-cta-long">Получить </span>расчёт</span><span class="header-cta-arrow" aria-hidden="true">↗</span></a><?php endif; ?>
   </div>
 </header>
@@ -253,7 +263,7 @@ function render_footer(): void
       <h3>Производитель</h3>
       <p class="footer-nap">
         <?= company_requisites_html(true) ?>
-        <?php if (CONTACT_PHONE !== ''): ?><br><a href="<?= e(tel_href(CONTACT_PHONE)) ?>"><?= e(CONTACT_PHONE) ?></a><?php endif; ?>
+        <?php foreach (contact_phones() as $footerPhone): ?><br><a href="<?= e(tel_href($footerPhone)) ?>"><?= e($footerPhone) ?></a><?php endforeach; ?>
         <?php if (MAX_PROFILE_URL !== ''): ?><br><a href="<?= e(MAX_PROFILE_URL) ?>" rel="noopener noreferrer">Мессенджер MAX</a><?php endif; ?>
         <?php if (CONTACT_HOURS !== ''): ?><br><?= e(CONTACT_HOURS) ?><?php endif; ?>
         <br><a href="<?= e('mailto:' . CONTACT_EMAIL) ?>"><?= e(CONTACT_EMAIL) ?></a>
@@ -357,8 +367,8 @@ function page_start(string $title, string $description, string $canonicalPath, a
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/pt-sans-narrow-700-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/pt-sans-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=10">
-<link rel="stylesheet" href="/assets/responsive.css?v=3">
+<link rel="stylesheet" href="/assets/site.css?v=11">
+<link rel="stylesheet" href="/assets/responsive.css?v=4">
 <meta property="og:type" content="<?= e($ogType) ?>">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:site_name" content="<?= e(SITE_NAME) ?>">
@@ -393,7 +403,7 @@ function page_end(): void
 {
     render_footer();
     render_cookie_banner();
-    echo '<script src="/assets/app.js?v=2" defer></script>' . "\n";
+    echo '<script src="/assets/app.js?v=3" defer></script>' . "\n";
     echo '<script src="/assets/cookie-consent.js" defer></script>' . "\n";
     render_analytics();
     echo "</body>\n</html>\n";

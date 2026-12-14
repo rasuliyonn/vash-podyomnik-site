@@ -14,6 +14,35 @@ function e(string $s): string
     return htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
+/**
+ * Все публикуемые телефоны компании: основной (CONTACT_PHONE) и второй
+ * (CONTACT_PHONE_2) — без пустых значений и дублей (дубль определяется
+ * по цифрам номера, чтобы один номер в разной записи не показывался дважды).
+ * @return string[]
+ */
+function contact_phones(): array
+{
+    $phones = [];
+    $seen = [];
+    $candidates = [CONTACT_PHONE, defined('CONTACT_PHONE_2') ? (string) CONTACT_PHONE_2 : ''];
+    foreach ($candidates as $phone) {
+        $phone = trim($phone);
+        $key = preg_replace('/\D/', '', $phone) ?? '';
+        if ($phone === '' || $key === '' || isset($seen[$key])) {
+            continue;
+        }
+        $seen[$key] = true;
+        $phones[] = $phone;
+    }
+    return $phones;
+}
+
+/** Телефоны одной строкой для текстов и meta-описаний: «+7 …, +7 …». */
+function contact_phones_text(string $sep = ', '): string
+{
+    return implode($sep, contact_phones());
+}
+
 /** Абсолютный URL из относительного пути. */
 function abs_url(string $path): string
 {
@@ -162,9 +191,16 @@ function organization_jsonld(): array
     if (company_inn_value() !== '') {
         $org['taxID'] = company_inn_value();
     }
-    if (CONTACT_PHONE !== '') {
-        $org['telephone'] = CONTACT_PHONE;
-        $org['contactPoint']['telephone'] = CONTACT_PHONE;
+    $phones = contact_phones();
+    if ($phones !== []) {
+        $org['telephone'] = count($phones) === 1 ? $phones[0] : $phones;
+        $contactPoints = [];
+        foreach ($phones as $phone) {
+            $point = $org['contactPoint'];
+            $point['telephone'] = $phone;
+            $contactPoints[] = $point;
+        }
+        $org['contactPoint'] = count($contactPoints) === 1 ? $contactPoints[0] : $contactPoints;
     }
     // sameAs: только реально созданные профили (URL с http(s)://). Общую
     // MAX_WEB_URL сюда не добавляем — это не профиль компании.

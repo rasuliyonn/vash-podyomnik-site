@@ -39,6 +39,11 @@ $phone = trim((string) ($input['phone'] ?? ''));
 $email = trim((string) ($input['email'] ?? ''));
 $liftType = trim((string) ($input['liftType'] ?? $input['lift_type'] ?? ''));
 $capacity = trim((string) ($input['capacity'] ?? ''));
+// Масса груза — свободный ввод: голое число дополняем единицей («500» → «500 кг»),
+// текст (например, «уточнить по грузу») сохраняем как есть.
+if (preg_match('/^\d+(?:[.,]\d+)?$/u', $capacity)) {
+    $capacity = str_replace(',', '.', $capacity) . ' кг';
+}
 $height = trim((string) ($input['height'] ?? ''));
 $platformSize = trim((string) ($input['platformSize'] ?? $input['platform_size'] ?? ''));
 $city = trim((string) ($input['city'] ?? ''));
@@ -72,7 +77,7 @@ if ($liftType === '' || $capacity === '' || $stops === '') {
 if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
     $errors[] = 'Проверьте адрес электронной почты';
 }
-foreach (['name' => $name, 'email' => $email, 'city' => $city] as $field => $value) {
+foreach (['name' => $name, 'email' => $email, 'city' => $city, 'capacity' => $capacity] as $field => $value) {
     if (mb_strlen($value) > 200) {
         $errors[] = 'Слишком длинное значение в поле ' . $field;
     }

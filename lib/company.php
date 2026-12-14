@@ -130,8 +130,8 @@ function company_requisites_html(bool $withAddress = true, bool $withContacts = 
         $parts[] = e($line);
     }
     if ($withContacts) {
-        if (CONTACT_PHONE !== '') {
-            $parts[] = '<a href="' . e(tel_href(CONTACT_PHONE)) . '">' . e(CONTACT_PHONE) . '</a>';
+        foreach (contact_phones() as $phone) {
+            $parts[] = '<a href="' . e(tel_href($phone)) . '">' . e($phone) . '</a>';
         }
         $parts[] = '<a href="mailto:' . e(CONTACT_EMAIL) . '">' . e(CONTACT_EMAIL) . '</a>';
     }

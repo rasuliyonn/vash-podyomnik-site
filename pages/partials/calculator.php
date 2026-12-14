@@ -34,9 +34,7 @@ $cc = site_content()['calculator'];
 
     <label>
       <span>02 · МАССА ГРУЗА</span>
-      <select name="capacity">
-        <?php foreach ($cc['capacities'] as $cap): ?><option><?= e($cap) ?></option><?php endforeach; ?>
-      </select>
+      <input type="text" name="capacity" placeholder="Например: 500 кг или уточнить по грузу" autocomplete="off" required>
     </label>
 
     <div class="form-row">

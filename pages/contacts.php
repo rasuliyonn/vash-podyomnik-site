@@ -17,7 +17,7 @@ $jsonld = [
 
 page_start(
     'Контакты в Ростове-на-Дону',
-    'Контакты «Ваш Подъёмник»: телефон +7 (952) 603-57-85, мессенджер MAX, email info@vashpodemnik61.ru, производство в Ростове-на-Дону. Форма заявки на расчёт стоимости.',
+    'Контакты «Ваш Подъёмник»: телефоны ' . contact_phones_text(', ') . ', мессенджер MAX, email info@vashpodemnik61.ru, производство в Ростове-на-Дону. Форма заявки на расчёт стоимости.',
     '/kontakty',
     ['jsonld' => $jsonld]
 );
@@ -40,16 +40,16 @@ page_start(
         <small>Email</small>
         <a href="mailto:<?= e(CONTACT_EMAIL) ?>"><?= e(CONTACT_EMAIL) ?></a>
       </div>
-      <?php if (CONTACT_PHONE !== ''): ?>
+      <?php if (contact_phones() !== []): ?>
       <div class="contact-row">
-        <small>Телефон</small>
-        <a href="<?= e(tel_href(CONTACT_PHONE)) ?>"><?= e(CONTACT_PHONE) ?></a>
+        <small>Телефоны</small>
+        <span><?= contact_phone_links_html('<br>') ?></span>
       </div>
       <?php endif; ?>
-      <?php if (CONTACT_PHONE !== '' || MAX_PROFILE_URL !== ''): ?>
+      <?php if (contact_phones() !== [] || MAX_PROFILE_URL !== ''): ?>
       <div class="contact-row">
         <small>Мессенджер MAX</small>
-        <a href="<?= e(max_href()) ?>" rel="noopener"><?= e(CONTACT_PHONE !== '' ? CONTACT_PHONE : 'Написать в MAX') ?></a>
+        <a href="<?= e(max_href()) ?>" rel="noopener"><?= e(contact_phones()[0] ?? 'Написать в MAX') ?></a>
       </div>
       <?php endif; ?>
       <?php if (CONTACT_HOURS !== ''): ?>
@@ -93,7 +93,7 @@ page_start(
     </section>
     <?php endif; ?>
 
-    <?php if (CONTACT_PHONE === ''): ?>
+    <?php if (contact_phones() === []): ?>
     <p class="prose-note" style="margin-top: 18px">Телефон на сайте пока не опубликован — быстрее всего ответим по email или через форму ниже. Если хотите, чтобы мы добавили телефон и часы работы, напишите нам на <?= e(CONTACT_EMAIL) ?>.</p>
     <?php endif; ?>
   </div>

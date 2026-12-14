@@ -408,7 +408,8 @@ html {
 /* ── Шапка: телефон показываем только на широком экране (до 1200px скрыт) ── */
 
 @media (max-width: 1220px) {
-  .header-phone {
+  .header-phone,
+  .header-phones {
     display: none;
   }
 }

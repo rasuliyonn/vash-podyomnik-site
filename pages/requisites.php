@@ -36,7 +36,7 @@ page_start(
       <h2>1. Продавец и оператор персональных данных</h2>
       <p>1.1. Наименование: <?= e(company_display_name()) ?>. Организационно-правовая форма: индивидуальный предприниматель.</p>
       <p>1.2. Адрес: <?= e(COMPANY_ADDRESS) ?>.</p>
-      <p>1.3. Контакты:<?php if (CONTACT_PHONE !== ''): ?> телефон <a href="<?= e(tel_href(CONTACT_PHONE)) ?>"><?= e(CONTACT_PHONE) ?></a>,<?php endif; ?> электронная почта <a href="<?= e('mailto:' . CONTACT_EMAIL) ?>"><?= e(CONTACT_EMAIL) ?></a><?php if (PRIVACY_EMAIL !== CONTACT_EMAIL): ?>, по вопросам персональных данных — <a href="<?= e('mailto:' . PRIVACY_EMAIL) ?>"><?= e(PRIVACY_EMAIL) ?></a><?php endif; ?>.</p>
+      <p>1.3. Контакты:<?php if (contact_phones() !== []): ?> телефоны: <?= contact_phone_links_html(', ') ?>,<?php endif; ?> электронная почта <a href="<?= e('mailto:' . CONTACT_EMAIL) ?>"><?= e(CONTACT_EMAIL) ?></a><?php if (PRIVACY_EMAIL !== CONTACT_EMAIL): ?>, по вопросам персональных данных — <a href="<?= e('mailto:' . PRIVACY_EMAIL) ?>"><?= e(PRIVACY_EMAIL) ?></a><?php endif; ?>.</p>
       <?php if (CONTACT_HOURS !== ''): ?><p>1.4. Режим работы: <?= e(CONTACT_HOURS) ?>.</p><?php endif; ?>
       <p>1.5. Основной вид деятельности: изготовление грузовых подъёмников; отправка по России или монтаж под ключ по согласованию.</p>
     </section>

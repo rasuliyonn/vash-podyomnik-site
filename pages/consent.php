@@ -41,7 +41,7 @@ page_start(
 
     <section>
       <h2>2. Оператор</h2>
-      <p>2.1. Оператор: <?= e(legal_operator_text()) ?>. Адрес: <?= e(COMPANY_ADDRESS) ?>. Электронная почта: <a href="<?= e('mailto:' . PRIVACY_EMAIL) ?>"><?= e(PRIVACY_EMAIL) ?></a><?php if (CONTACT_PHONE !== ''): ?>, телефон: <a href="<?= e(tel_href(CONTACT_PHONE)) ?>"><?= e(CONTACT_PHONE) ?></a><?php endif; ?>.</p>
+      <p>2.1. Оператор: <?= e(legal_operator_text()) ?>. Адрес: <?= e(COMPANY_ADDRESS) ?>. Электронная почта: <a href="<?= e('mailto:' . PRIVACY_EMAIL) ?>"><?= e(PRIVACY_EMAIL) ?></a><?php if (contact_phones() !== []): ?>, телефоны: <?= contact_phone_links_html(', ') ?><?php endif; ?>.</p>
     </section>
 
     <section>

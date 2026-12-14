@@ -23,6 +23,9 @@ define('SITE_BUILD_DATE', '2026-12-09');
 define('CONTACT_EMAIL', getenv('CONTACT_EMAIL') ?: 'info@vashpodemnik61.ru');
 define('CONTACT_PHONE', getenv('CONTACT_PHONE') ?: '+7 (952) 603-57-85'); // реальный номер компании;
                                                           // пусто — блок телефона не выводится
+define('CONTACT_PHONE_2', getenv('CONTACT_PHONE_2') ?: '+7 (951) 827-00-24'); // второй номер компании;
+                                                          // показывается рядом с основным (см. contact_phones() в lib/seo.php);
+                                                          // пусто — второй номер не выводится
 define('CONTACT_HOURS', getenv('CONTACT_HOURS') ?: 'Пн–Пт 09:00–18:00, Сб 10:00–15:00');
                                                           // Схема (openingHours) строится автоматически, см. lib/seo.php::opening_hours_schema()
 

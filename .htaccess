@@ -62,6 +62,7 @@ RewriteRule ^ https://vashpodemnik61.ru%{REQUEST_URI} [R=301,L]
 # ── Пример переопределения настроек через окружение (secrets out of repo) ──
 # Раскомментируйте и задайте реальные значения:
 # SetEnv CONTACT_PHONE "+7 (952) 603-57-85"
+# SetEnv CONTACT_PHONE_2 "+7 (951) 827-00-24"
 # SetEnv MAX_PROFILE_URL "https://max.ru/u/код-профиля"
 # SetEnv CONTACT_HOURS "Пн–Пт 08:00–18:00, Сб 09:00–15:00"
 # SetEnv CONTENT_AUTHOR_NAME "ФИО инженера или оставьте отдел"

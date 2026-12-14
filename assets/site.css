@@ -248,6 +248,12 @@ main {
   justify-self: end;
 }
 
+.header-phones {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
 .header-phone {
   color: var(--white);
   font-size: 13px;

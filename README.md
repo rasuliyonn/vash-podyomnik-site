@@ -44,6 +44,7 @@
 
 ```apache
 SetEnv CONTACT_PHONE "+7 (952) 603-57-85"
+SetEnv CONTACT_PHONE_2 "+7 (951) 827-00-24"
 SetEnv MAX_PROFILE_URL "https://max.ru/u/код-профиля"
 SetEnv CONTACT_HOURS "Пн–Пт 08:00–18:00"
 SetEnv CONTENT_AUTHOR_NAME "ФИО инженера или оставьте отдел"
@@ -70,8 +71,9 @@ SetEnv GOOGLE_VERIFICATION "код-из-search-console"
 (`Mo-Fr 08:00-18:00`); `PROFILE_*` и `MAX_PROFILE_URL` — в `sameAs` и ссылки
 в футере; `CONTENT_AUTHOR_NAME` — в автора статей и лендингов.
 
-По умолчанию в `config.php` задан реальный телефон компании: он выводится в футере,
-на «Контактах», «О компании» и в schema.org. Пустой `CONTACT_PHONE` отключает блок;
+По умолчанию в `config.php` заданы телефоны компании (`CONTACT_PHONE` и второй
+`CONTACT_PHONE_2`): они выводятся в шапке, футере, на «Контактах», «О компании»
+и в schema.org. Пустые `CONTACT_PHONE` и `CONTACT_PHONE_2` отключают блок телефонов;
 часы работы по умолчанию не заданы — блок не выводится.
 
 **Мессенджер MAX:** прямой ссылки «по номеру» (как `wa.me`) у MAX нет. Сайт показывает
